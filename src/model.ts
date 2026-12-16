@@ -93,7 +93,7 @@ export const AUSGABE_ARTEN: { value: AusgabeArt; label: string; druck: string }[
   { value: 'uebersetzung', label: 'Übersetzung', druck: 'Übersetzung' },
   { value: 'fassung', label: 'Veränderte Fassung', druck: 'veränderte Fassung' },
   { value: 'gekuerzt', label: 'Gekürzte Fassung', druck: 'gekürzte Fassung' },
-  { value: 'hochschulschrift', label: 'Hochschulschrift', druck: 'Dissertation' },
+  { value: 'hochschulschrift', label: 'Hochschulschrift', druck: 'Hochschulschrift' },
   { value: 'aufsatz', label: 'Zuerst als Aufsatz', druck: 'zuerst' },
   { value: 'manuskript', label: 'Manuskript / Typoskript', druck: 'Manuskript' },
 ]
@@ -133,6 +133,8 @@ export interface Ausgabe {
   untertitel: string
   /** Wird nach dem Impressum gedruckt: „mit Untertitel: …“, „(=8. Aufl.)“, „, hrsg. von …“ */
   zusatz: string
+  /** Bei einer Hochschulschrift: die Hochschule, etwa „Universität Basel“ */
+  hochschule: string
   mitwirkende: Mitwirkung[]
   auflagen: Auflage[]
 }
@@ -305,7 +307,7 @@ export function leereAuflage(): Auflage {
 }
 
 export function leereAusgabe(art: AusgabeArt = 'erstausgabe'): Ausgabe {
-  return { id: neueId(), art, sprache: '', bezeichnung: '', titel: '', untertitel: '', zusatz: '', mitwirkende: [], auflagen: [leereAuflage()] }
+  return { id: neueId(), art, sprache: '', bezeichnung: '', titel: '', untertitel: '', zusatz: '', hochschule: '', mitwirkende: [], auflagen: [leereAuflage()] }
 }
 
 /** Alle Auflagen aller Ausgaben in ihrer Reihenfolge. */

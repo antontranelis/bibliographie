@@ -95,6 +95,23 @@ pruefe('Ersterscheinung von Hand gespeichert', (await daten()).werke[0].erstersc
   pruefe('Aufsatz ohne Ausgabe wird Buch mit Auflage', w3?.art === 'buch' && w3.ausgaben.length === 1 && w3.ausgaben[0].auflagen.some((a) => a.jahr === '2010'), JSON.stringify(w3?.ausgaben.map((x) => x.auflagen.map((a) => a.jahr))))
 }
 
+// Sonderform in Klammern zwischen Titel und Ort, Hochschulschrift mit Hochschule (Jens, Dezember)
+{
+  await leere(page)
+  await page.getByLabel('Weitere Arten des Textes').selectOption({ label: 'Hochschulschrift' })
+  await page.getByLabel('Nachname, Person 1').fill('Lauer')
+  await page.getByLabel('Vorname, Person 1').fill('Hans Erhard')
+  await page.getByRole('combobox', { name: 'Titel' }).fill('I.P.V. Troxler, ein schweizerischer Philosoph')
+  await page.keyboard.press('Escape')
+  await page.getByLabel('Untertitel', { exact: true }).fill('Ein Beitrag zur Geschichte der idealistischen Philosophie')
+  await page.getByLabel('Hochschule').fill('Universität Basel')
+  await page.getByLabel('Jahr', { exact: true }).first().fill('1922')
+  await page.getByLabel('Ort', { exact: true }).first().fill('Basel')
+  const soll = 'Hans Erhard Lauer: I.P.V. Troxler, ein schweizerischer Philosoph. Ein Beitrag zur Geschichte der idealistischen Philosophie (Hochschulschrift, Universität Basel), Basel 1922'
+  pruefe('Hochschulschrift mit Hochschule in Klammern', (await vorschau()) === soll, await vorschau())
+  if (aus) await page.locator('.karte').first().screenshot({ path: `${aus}/hochschulschrift.png` })
+}
+
 await browser.close()
 for (const e of ergebnisse) console.log(`${e.ok ? 'ok  ' : 'FEHL'} ${e.name}${e.info ? ` (${e.info})` : ''}`)
 if (fehler.length) console.log('Seitenfehler:', fehler)

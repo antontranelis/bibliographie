@@ -221,6 +221,25 @@ function anmerkungTeile(anm: string): Teil[] {
     .filter((t) => t.text)
 }
 
+/** Sonderformen, die in der Liste in Klammern hinter dem Titel stehen, wie sie gedruckt werden */
+const SONDERFORMEN: Partial<Record<string, string>> = {
+  hochschulschrift: 'Hochschulschrift',
+  manuskript: 'Unveröffentlichtes Manuskript',
+  typoskript: 'Unveröffentlichtes Typoskript',
+}
+
+/**
+ * „(Hochschulschrift, Universität Basel)“: Ist die erste Ausgabe eine Hochschulschrift oder ein Manuskript, oder die Karte
+ * eine dieser Textarten, steht das in Klammern zwischen Titel und Ort. Die Hochschule steht an der ersten Ausgabe.
+ */
+function sonderform(werk: Werk): string {
+  const erste = werk.ausgaben[0]
+  const form = (erste && erste.art !== 'erstausgabe' ? SONDERFORMEN[erste.art] : undefined) ?? SONDERFORMEN[werk.art]
+  if (!form) return ''
+  const hochschule = form === 'Hochschulschrift' ? (erste?.hochschule.trim() ?? '') : ''
+  return hochschule ? `${form}, ${hochschule}` : form
+}
+
 /** Eine Zeile der Literaturliste, in Teile mit Auszeichnung zerlegt. */
 export function druckzeileTeile(werk: Werk, stil: Stil = STANDARD_STIL): Teil[] {
   const kopf = personen(werk, stil)
@@ -230,7 +249,11 @@ export function druckzeileTeile(werk: Werk, stil: Stil = STANDARD_STIL): Teil[] 
     const ein = erschienenInTeile(werk.erschienenIn, stil)
     if (stil.beitragsform === 'klammer') teile.push(klar(' ('), ...ein, klar(')'))
     else teile.push(klar(', '), ...ein)
-  } else teile.push(...ausgabenTeile(werk, stil))
+  } else {
+    const sonder = sonderform(werk)
+    if (sonder) teile.push(klar(` (${sonder})`))
+    teile.push(...ausgabenTeile(werk, stil))
+  }
 
   const anm = werk.anmerkung?.trim()
   if (stil.anmerkungen && anm) teile.push(klar(' '), ...anmerkungTeile(anm))

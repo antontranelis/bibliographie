@@ -24,6 +24,27 @@ describe('Listenformat', () => {
       { text: '. A Book for Photoplaywrights, New York 1920' },
     ])
   })
+  it('Sonderform in Klammern zwischen Titel und Ort, Hochschulschrift mit Hochschule (Jens, Dezember)', () => {
+    const lauer = person('Hans Erhard', 'Lauer')
+    const titel = { titel: 'I.P.V. Troxler, ein schweizerischer Philosoph', untertitel: 'Ein Beitrag zur Geschichte der idealistischen Philosophie' }
+    const basel = auflage({ ort: 'Basel', jahr: '1922' })
+    // Textart der Karte
+    const karte = werk({ art: 'hochschulschrift', personen: [lauer], ...titel, ausgaben: [ausgabe({ hochschule: 'Universität Basel', auflagen: [basel] })] })
+    expect(druckzeile(karte)).toBe(
+      'Hans Erhard Lauer: I.P.V. Troxler, ein schweizerischer Philosoph. Ein Beitrag zur Geschichte der idealistischen Philosophie (Hochschulschrift, Universität Basel), Basel 1922',
+    )
+    // Dissertation als erste Ausgabe, danach die Verlagsausgabe
+    const buch = werk({
+      personen: [lauer],
+      ...titel,
+      ausgaben: [ausgabe({ art: 'hochschulschrift', hochschule: 'Universität Basel', auflagen: [basel] }), ausgabe({ auflagen: [auflage({ ort: 'Stuttgart', verlag: 'Mellinger', jahr: '1930' })] })],
+    })
+    expect(druckzeile(buch)).toMatch(/Philosophie \(Hochschulschrift, Universität Basel\), Basel 1922; /)
+    // Unveröffentlicht, ohne Ort und Jahr
+    expect(druckzeile(werk({ art: 'typoskript', personen: [lauer], titel: 'Nachlass', auflagen: [] }))).toBe('Hans Erhard Lauer: Nachlass (Unveröffentlichtes Typoskript)')
+    // Ein gewöhnliches Buch bleibt ohne Klammer
+    expect(druckzeile(werk({ personen: [lauer], titel: 'Buch', auflagen: [basel] }))).toBe('Hans Erhard Lauer: Buch, Basel 1922')
+  })
   it('mehrere Personen mit Schrägstrich ohne Leerzeichen (Nr. 11)', () => {
     const w = werk({ personen: [person('Max', 'Mack'), person('Ewald Andrè', 'Dupont')], titel: 'Die zappelnde Leinwand', untertitel: 'Ein Filmbuch', auflagen: [{ ...leereAuflage(), ort: 'Berlin', jahr: '1916' }] })
     expect(druckzeile(w)).toBe('Max Mack/Ewald Andrè Dupont: Die zappelnde Leinwand. Ein Filmbuch, Berlin 1916')
