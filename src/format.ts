@@ -273,3 +273,9 @@ export function sortiere(werke: Werk[], nach: 'name' | 'jahr'): Werk[] {
     return vgl(sortierName(a), sortierName(b)) || ersterscheinung(a) - ersterscheinung(b) || vgl(a.titel, b.titel)
   })
 }
+
+/** Beim Tippen: zwei Bindestriche werden ein Gedankenstrich. Gibt den Text und die verschobene Schreibmarke zurück. */
+export function mitGedankenstrich(text: string, marke: number): { text: string; marke: number } {
+  const davor = text.slice(0, marke).replaceAll('--', '–')
+  return { text: davor + text.slice(marke).replaceAll('--', '–'), marke: davor.length }
+}

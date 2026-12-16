@@ -8,6 +8,7 @@ import { bezeichnung, pfad } from './themen'
 import { useSitzung } from './sitzung'
 import { ImportDialog } from './ImportDialog'
 import { GeruestDialog } from './GeruestDialog'
+import { QuellenDialog } from './QuellenDialog'
 import type { ImportPlan } from './import/einlesen'
 import { ALLE, hinzufuegen, neueListe } from './listen'
 import { Verlage } from './Verlage'
@@ -111,6 +112,8 @@ export default function App({ start }: { start: Datenstamm }) {
   const dateiEingabe = useRef<HTMLInputElement>(null)
   const listenEingabe = useRef<HTMLInputElement>(null)
   const themenEingabe = useRef<HTMLInputElement>(null)
+  const [quellenOffen, setQuellenOffen] = useState(false)
+  const quellenSchliessen = useCallback(() => setQuellenOffen(false), [])
   const [geruest, setGeruest] = useState<{ dateiname: string; themen: Thema[] } | null>(null)
   const [einlesen, setEinlesen] = useState<{ dateiname: string; plan: ImportPlan } | null>(null)
 
@@ -496,6 +499,7 @@ export default function App({ start }: { start: Datenstamm }) {
               onEinlesen={() => dateiEingabe.current?.click()}
               onListeEinlesen={() => listenEingabe.current?.click()}
               onThemenEinlesen={() => themenEingabe.current?.click()}
+              onQuellen={() => setQuellenOffen(true)}
               onCsl={exportCsl}
               onBeispiele={beispieleLaden}
             />
@@ -557,6 +561,13 @@ export default function App({ start }: { start: Datenstamm }) {
         <div className="speicher-warnung" role="alert">
           Der Speicher des Browsers ist voll, die letzten Änderungen sind nur in diesem Fenster. Bitte über „Ablage“ → „Sichern“ eine Datei speichern.
         </div>
+      )}
+      {quellenOffen && (
+        <QuellenDialog
+          quellen={daten.projekt?.quellen ?? ''}
+          onAendern={(quellen) => setDaten((d) => ({ ...d, projekt: { quellen, geaendert: new Date().toISOString() } }))}
+          onSchliessen={quellenSchliessen}
+        />
       )}
       {geruest && (
         <GeruestDialog dateiname={geruest.dateiname} themen={geruest.themen} bestand={daten.themen.length} onUebernehmen={geruestUebernehmen} onAbbrechen={() => setGeruest(null)} />
@@ -693,6 +704,7 @@ function Ablage({
   onEinlesen,
   onListeEinlesen,
   onThemenEinlesen,
+  onQuellen,
   onCsl,
   onBeispiele,
 }: {
@@ -701,6 +713,7 @@ function Ablage({
   onEinlesen: () => void
   onListeEinlesen: () => void
   onThemenEinlesen: () => void
+  onQuellen: () => void
   onCsl: () => void
   onBeispiele: () => void
 }) {
@@ -741,6 +754,9 @@ function Ablage({
             Themenordnung einlesen <span>Gesamtgerüst als ODT- oder Textdatei</span>
           </button>
           <div className="menue-linie" />
+          <button type="button" role="menuitem" onClick={tu(onQuellen)}>
+            Berücksichtigte Quellen <span>Notiz zum ganzen Projekt</span>
+          </button>
           <button type="button" role="menuitem" onClick={tu(onCsl)}>
             CSL-Export <span>für Zotero, Citavi, Pandoc</span>
           </button>

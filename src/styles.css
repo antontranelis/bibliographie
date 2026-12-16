@@ -310,6 +310,9 @@ tbody.mit-warnung tr { background: var(--warn-bg); }
   background-position: 0 8px;
 }
 .rueckseite textarea:focus { box-shadow: inset 0 0 0 2px var(--blau-rand); }
+.rueckseite .hinweis { margin: 6px 20px 0; }
+.rueckseite .papierkartei { margin: 8px 20px 14px; display: inline-flex; }
+.quellen-notiz { width: 100%; min-height: 320px; resize: vertical; padding: 12px 14px; border: 1px solid var(--linie); border-radius: 4px; font: 400 16px/1.6 var(--serif); color: var(--tinte); background: var(--papier); }
 .fixiert-kasten h2 svg { color: var(--blass); }
 .fixiert-kasten.aktiv { border-color: var(--blau-rand); }
 .fixiert-kasten.aktiv h2 svg { color: var(--blau); }

@@ -48,6 +48,7 @@ interface Rest {
   verlage: Datenstamm['verlage']
   listen: Datenstamm['listen']
   themen: Datenstamm['themen']
+  projekt?: Datenstamm['projekt']
   /** Reihenfolge der Karten */
   reihenfolge: string[]
 }
@@ -171,10 +172,10 @@ function schreibe(t: IDBTransaction, d: Datenstamm, vorher: Abbild | null) {
     else if (vorher) werke.delete(f)
   }
   const v = vorher?.d
-  if (!v || v.werke !== d.werke || v.verlage !== d.verlage || v.listen !== d.listen || v.themen !== d.themen) t.objectStore(STAMM).put(restVon(d), REST)
+  if (!v || v.werke !== d.werke || v.verlage !== d.verlage || v.listen !== d.listen || v.themen !== d.themen || v.projekt !== d.projekt) t.objectStore(STAMM).put(restVon(d), REST)
 }
 
-const restVon = (d: Datenstamm): Rest => ({ verlage: d.verlage, listen: d.listen, themen: d.themen, reihenfolge: d.werke.map((w) => w.id) })
+const restVon = (d: Datenstamm): Rest => ({ verlage: d.verlage, listen: d.listen, themen: d.themen, projekt: d.projekt, reihenfolge: d.werke.map((w) => w.id) })
 
 function abbild(d: Datenstamm): Abbild {
   const anzahl = new Array<number>(FAECHER).fill(0)
@@ -189,7 +190,7 @@ function zusammensetzen(alle: Iterable<Werk>, r: Rest): Datenstamm {
   // Karten, die in der Reihenfolge fehlen, kommen ans Ende statt verloren zu gehen
   const bekannt = new Set(r.reihenfolge)
   const uebrig = [...nachId.values()].filter((w) => !bekannt.has(w.id))
-  return { werke: [...geordnet, ...uebrig], verlage: r.verlage, listen: r.listen, themen: r.themen }
+  return { werke: [...geordnet, ...uebrig], verlage: r.verlage, listen: r.listen, themen: r.themen, projekt: r.projekt }
 }
 
 function nachtragLesen(): Nachtrag | null {

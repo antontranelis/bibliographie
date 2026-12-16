@@ -151,6 +151,34 @@ async function karte(page, { autor, titel, jahr, verlag, ort }) {
   await page.close()
 }
 
+// 8. Versehentlich geöffnet: leerer neuer Verlag und leere Namenszeile lassen sich wieder verlassen (#33)
+{
+  const page = await seite()
+  await page.getByRole('button', { name: 'Beispielkarten laden' }).first().click()
+  await page.locator('.reiter button', { hasText: 'Verlage' }).click()
+  const vorher = (await daten(page)).verlage.length
+  const karten = () => page.locator('section.verlag').count()
+  const zahl = await karten()
+  await page.getByRole('button', { name: '+ Neuer Verlag' }).click()
+  await page.getByRole('button', { name: 'Verwerfen' }).click()
+  pruefe('Leerer neuer Verlag: Verwerfen ohne Rückfrage', (await karten()) === zahl)
+  await page.getByRole('button', { name: '+ Neuer Verlag' }).click()
+  await page.keyboard.press('Escape')
+  pruefe('Leerer neuer Verlag: Esc schließt ihn', (await karten()) === zahl)
+  const erste = page.locator('section.verlag').first()
+  const zeilen = () => erste.locator('tbody').first().locator('tr').count()
+  const n = await zeilen()
+  await erste.getByRole('button', { name: '+ Namensänderung' }).click()
+  await page.keyboard.press('Escape')
+  pruefe('Leere Namensänderung: Esc schließt sie', (await zeilen()) === n)
+  await page.getByRole('button', { name: '+ Neuer Verlag' }).click()
+  await erste.getByRole('button', { name: '+ Namensänderung' }).click()
+  await page.locator('.reiter button', { hasText: 'Erfassen' }).click()
+  await page.locator('.reiter button', { hasText: 'Verlage' }).click()
+  pruefe('Reiter verlassen räumt Leeres weg', (await karten()) === zahl && (await zeilen()) === n && (await daten(page)).verlage.length === vorher)
+  await page.close()
+}
+
 await browser.close()
 for (const e of ergebnisse) console.log(`${e.ok ? 'ok  ' : 'FEHL'} ${e.name}${e.info ? ` (${e.info})` : ''}`)
 if (fehler.length) console.log('Seitenfehler:', fehler)
