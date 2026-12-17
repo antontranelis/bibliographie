@@ -557,7 +557,10 @@ function AusgabenFeld({
       </div>
       {nachholStand === 'nichts' && <p className="hinweis">Im Katalog ist zu diesem Titel nichts zu finden.</p>}
       {nachholStand === 'fehler' && <p className="hinweis">Der Katalog ist gerade nicht erreichbar. Von Hand geht es weiter.</p>}
-      {ausgaben.map((ausgabe, i) => (
+      {ausgaben.map((ausgabe, i) => {
+        // Hochschule: an einer Ausgabe der Art Hochschulschrift, oder an der ersten, wenn die Karte eine ist
+        const hochschule = ausgabe.art === 'hochschulschrift' || (i === 0 && werk.art === 'hochschulschrift')
+        return (
         <section key={ausgabe.id} className={mehrere ? 'ausgabe-block' : undefined} aria-label={mehrere ? `Ausgabe ${i + 1}: ${ausgabeName(ausgabe)}` : undefined}>
           {mehrere && (
             <AusgabeKopf
@@ -567,7 +570,13 @@ function AusgabenFeld({
               onAendern={(teil) => setzeAusgabe(i, teil)}
               onNeueAuflage={() => neueAuflage(i)}
               onEntfernen={i > 0 ? () => setzeAusgaben(ausgaben.filter((_, j) => j !== i)) : undefined}
+              hochschule={hochschule}
             />
+          )}
+          {!mehrere && hochschule && (
+            <div className="ausgabe-zeile">
+              <HochschuleFeld wert={ausgabe.hochschule} onAendern={(h) => setzeAusgabe(i, { hochschule: h })} />
+            </div>
           )}
           <div className="tabelle-rahmen">
             <table className="tabelle auflagen">
@@ -605,7 +614,8 @@ function AusgabenFeld({
           </div>
           <MitwirkendeFeld ausgabe={ausgabe} onAendern={(teil) => setzeAusgabe(i, teil)} />
         </section>
-      ))}
+      )
+      })}
       <VerlagsAbgleich werk={werk} verlage={verlage} onAbgleich={onVerlagsAbgleich} />
       {mehrere && (
         <label className="ersterscheinung">
@@ -690,6 +700,16 @@ function ausgabeName(a: Ausgabe): string {
   return [a.art === 'uebersetzung' && a.sprache.trim() ? `${a.sprache.trim()}e Ausgabe` : art, a.titel.trim()].filter(Boolean).join(': ')
 }
 
+/** Steht in der Liste in der Klammer hinter dem Titel: „(Hochschulschrift, Universität Basel)“ */
+function HochschuleFeld({ wert, onAendern }: { wert: string; onAendern: (h: string) => void }) {
+  return (
+    <label>
+      <span className="lab">Hochschule</span>
+      <input className="eingabe serif" value={wert} placeholder="etwa: Universität Basel" onChange={(e) => onAendern(e.target.value)} />
+    </label>
+  )
+}
+
 function AusgabeKopf({
   ausgabe,
   nummer,
@@ -697,6 +717,7 @@ function AusgabeKopf({
   onAendern,
   onNeueAuflage,
   onEntfernen,
+  hochschule,
 }: {
   ausgabe: Ausgabe
   nummer: number
@@ -704,6 +725,8 @@ function AusgabeKopf({
   onAendern: (t: Partial<Ausgabe>) => void
   onNeueAuflage: () => void
   onEntfernen?: () => void
+  /** Feld für die Hochschule zeigen */
+  hochschule: boolean
 }) {
   const vorgabe = ausgabeBezeichnung({ ...ausgabe, bezeichnung: '' })
   return (
@@ -726,6 +749,7 @@ function AusgabeKopf({
             <input className="eingabe" value={ausgabe.sprache} placeholder="deutsch" onChange={(e) => onAendern({ sprache: e.target.value })} />
           </label>
         )}
+        {hochschule && <HochschuleFeld wert={ausgabe.hochschule} onAendern={(h) => onAendern({ hochschule: h })} />}
         {nummer > 1 && (
           <label>
             <span className="lab">In der Liste eingeleitet mit</span>
