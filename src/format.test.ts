@@ -40,6 +40,13 @@ describe('Listenformat', () => {
       ausgaben: [ausgabe({ art: 'hochschulschrift', hochschule: 'Universität Basel', auflagen: [basel] }), ausgabe({ auflagen: [auflage({ ort: 'Stuttgart', verlag: 'Mellinger', jahr: '1930' })] })],
     })
     expect(druckzeile(buch)).toMatch(/Philosophie \(Hochschulschrift, Universität Basel\), Basel 1922; /)
+    // Eine weitere Ausgabe als Hochschulschrift nennt ihre Hochschule ebenfalls (Review #40)
+    const spaeter = werk({
+      personen: [lauer],
+      titel: 'Beispiel',
+      ausgaben: [ausgabe({ auflagen: [auflage({ ort: 'Bonn', jahr: '1900' })] }), ausgabe({ art: 'hochschulschrift', hochschule: 'Universität Basel', auflagen: [basel] })],
+    })
+    expect(druckzeile(spaeter, { ...STANDARD_STIL, auflagen: 'alle' })).toBe('Hans Erhard Lauer: Beispiel, Bonn 1900; Hochschulschrift, Universität Basel, Basel 1922')
     // Unveröffentlicht, ohne Ort und Jahr
     expect(druckzeile(werk({ art: 'typoskript', personen: [lauer], titel: 'Nachlass', auflagen: [] }))).toBe('Hans Erhard Lauer: Nachlass (Unveröffentlichtes Typoskript)')
     // Ein gewöhnliches Buch bleibt ohne Klammer

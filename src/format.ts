@@ -171,7 +171,9 @@ function ausgabenTeile(werk: Werk, stil: Stil): Teil[] {
       const imp = impressum(erste, stil, ortWenn(erste))
       if (imp) teile.push(klar(stil.muster === 'verlag' ? `. ${imp}` : `, ${imp}`))
     } else {
-      const bez = ausgabeBezeichnung(ausgabe)
+      // Eine weitere Hochschulschrift nennt ihre Hochschule: „Hochschulschrift, Universität Basel, Basel 1922“
+      const hochschule = ausgabe.art === 'hochschulschrift' && !ausgabe.bezeichnung.trim() ? ausgabe.hochschule.trim() : ''
+      const bez = [ausgabeBezeichnung(ausgabe), hochschule].filter(Boolean).join(', ')
       const eigenerTitel = ausgabe.titel.trim()
       teile.push(klar('; '))
       if (eigenerTitel) {
@@ -181,7 +183,7 @@ function ausgabenTeile(werk: Werk, stil: Stil): Teil[] {
         if (imp) teile.push(klar(`, ${imp}`))
       } else {
         const imp = impressum(erste, stil, ortWenn(erste))
-        teile.push(klar([bez, imp].filter(Boolean).join(' ')))
+        teile.push(klar([bez, imp].filter(Boolean).join(hochschule ? ', ' : ' ')))
       }
     }
     const zusatz = ausgabe.zusatz.trim()
