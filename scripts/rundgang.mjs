@@ -1,5 +1,8 @@
 // Klickt den Prototyp einmal durch und macht Bildschirmfotos. Aufruf: node scripts/rundgang.mjs <url> <ausgabeordner>
 import { chromium } from 'playwright-core'
+import { readFileSync } from 'node:fs'
+
+const DNB = readFileSync(new URL('./fixtures/dnb-seite.xml', import.meta.url), 'utf8')
 
 const [url = 'http://localhost:4321/', aus = '.'] = process.argv.slice(2)
 const browser = await chromium.launch({ executablePath: process.env.CHROME_BIN })
@@ -9,6 +12,10 @@ page.on('pageerror', (e) => fehler.push(e.message))
 page.on('console', (m) => m.type() === 'error' && fehler.push(m.text()))
 const reiter = (name) => page.locator('.reiter button', { hasText: name })
 
+// Ohne Netz: die DNB antwortet mit der aufgezeichneten Seite, die anderen Kataloge fallen aus
+await page.route('https://lobid.org/**', (r) => r.abort())
+await page.route('https://swisscovery.slsp.ch/**', (r) => r.abort())
+await page.route('https://services.dnb.de/**', (r) => r.fulfill({ status: 200, contentType: 'application/xml', body: DNB }))
 await page.goto(url)
 await page.screenshot({ path: `${aus}/1-leere-karte.png`, fullPage: true })
 await page.getByRole('button', { name: 'Beispielkarten laden' }).first().click()

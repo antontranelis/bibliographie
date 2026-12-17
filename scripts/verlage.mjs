@@ -8,6 +8,8 @@ const ergebnisse = []
 const pruefe = (name, ok, info = '') => ergebnisse.push({ name, ok, info })
 const fehler = []
 
+// Mit katalog: true fragt die Seite die echten Kataloge. Bewusst: nur so prüft Fall 7 den Verlagsabgleich mit einem
+// vollen Katalogimport (viele Auflagen, ähnliche Verlagsnamen); die aufgezeichnete DNB-Seite ist dafür zu klein.
 async function seite({ katalog = false } = {}) {
   const page = await browser.newPage({ viewport: { width: 1360, height: 900 } })
   page.on('pageerror', (e) => fehler.push(e.message))

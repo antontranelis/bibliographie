@@ -27,8 +27,32 @@ export function ohneDoppelte(treffer: Treffer[]): Treffer[] {
   return behalten
 }
 
-export async function sucheImKatalog(autor: string, titel: string, signal?: AbortSignal): Promise<WerkVorschlag[]> {
-  const ergebnisse = await Promise.allSettled([sucheDnb(autor, titel, signal), sucheLobid(autor, titel, signal), sucheSchweiz(autor, titel, signal)])
+/** So lange darf eine Quelle brauchen; wer länger braucht, fällt für diese Suche aus, die anderen zählen */
+export const ZEITLIMIT = 15_000
+
+/** Abbruchsignal einer Quelle: bei Abbruch der ganzen Suche oder nach dem Zeitlimit */
+function mitZeitlimit(signal: AbortSignal | undefined, ms: number): { signal: AbortSignal; fertig: () => void } {
+  const steuerung = new AbortController()
+  const t = setTimeout(() => steuerung.abort(new DOMException('Zeitlimit', 'TimeoutError')), ms)
+  const weiter = () => steuerung.abort(signal?.reason)
+  signal?.addEventListener('abort', weiter)
+  if (signal?.aborted) weiter()
+  return {
+    signal: steuerung.signal,
+    fertig: () => {
+      clearTimeout(t)
+      signal?.removeEventListener('abort', weiter)
+    },
+  }
+}
+
+export async function sucheImKatalog(autor: string, titel: string, signal?: AbortSignal, zeitlimit = ZEITLIMIT): Promise<WerkVorschlag[]> {
+  const quellen = [sucheDnb, sucheLobid, sucheSchweiz].map((suche) => {
+    const q = mitZeitlimit(signal, zeitlimit)
+    return suche(autor, titel, q.signal).finally(q.fertig)
+  })
+  const ergebnisse = await Promise.allSettled(quellen)
+  if (signal?.aborted) throw new DOMException('abgebrochen', 'AbortError')
   const erfolgreich = ergebnisse.filter((e): e is PromiseFulfilledResult<Treffer[]> => e.status === 'fulfilled')
   if (erfolgreich.length === 0) {
     const grund = (ergebnisse[0] as PromiseRejectedResult).reason

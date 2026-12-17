@@ -56,6 +56,15 @@ describe('sucheImKatalog', () => {
     expect(r).toHaveLength(1)
     expect(r[0].treffer[0].auflage.jahr).toBe('1918')
   })
+  it('eine Quelle, die nicht antwortet, hält die anderen nicht auf', async () => {
+    vi.stubGlobal('fetch', (url: string, init?: RequestInit) =>
+      url.includes('slsp.ch')
+        ? new Promise((_, nein) => init?.signal?.addEventListener('abort', () => nein(new DOMException('abgebrochen', 'AbortError'))))
+        : Promise.resolve(url.includes('dnb.de') ? new Response('', { status: 503 }) : new Response(JSON.stringify(lobidAntwort), { status: 200 })),
+    )
+    const r = await sucheImKatalog('Steiner', 'Philosophie der Freiheit', undefined, 50)
+    expect(r).toHaveLength(1)
+  })
   it('meldet einen Fehler, wenn beide ausfallen', async () => {
     vi.stubGlobal('fetch', async () => new Response('', { status: 503 }))
     await expect(sucheImKatalog('Steiner', 'Philosophie der Freiheit')).rejects.toThrow('503')
