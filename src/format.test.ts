@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { druckzeile, druckzeileTeile, ersterscheinung, sortiere, STANDARD_STIL, type Stil } from './format'
+import { druckzeile, druckzeileTeile, ersterscheinung, mitGedankenstrich, sortiere, STANDARD_STIL, type Stil } from './format'
 import { leereAuflage, leereAusgabe, leeresErschienenIn, leeresWerk, type Auflage, type Ausgabe, type Werk } from './model'
 
 /** Werk mit einer Ausgabe aus `auflagen` oder mit eigenen `ausgaben`. */
@@ -219,5 +219,13 @@ describe('sortiere', () => {
     const e = werk({ titel: 'e', ausgaben: [ausgabe({ auflagen: [auflage({ jahr: '1930' })] }), ausgabe({ art: 'manuskript', auflagen: [auflage({ jahr: '1890' })] }), ausgabe({ art: 'aufsatz', auflagen: [auflage({ jahr: '1925' })] })] })
     expect(ersterscheinung(e)).toBe(1925)
     expect(ersterscheinung({ ...e, ersterscheinung: '1905' })).toBe(1905)
+  })
+})
+
+describe('mitGedankenstrich', () => {
+  it('zwei Bindestriche werden beim Tippen ein Gedankenstrich, die Schreibmarke rückt mit', () => {
+    expect(mitGedankenstrich('Steiner --', 10)).toEqual({ text: 'Steiner –', marke: 9 })
+    expect(mitGedankenstrich('a -- b -- c', 11)).toEqual({ text: 'a – b – c', marke: 9 })
+    expect(mitGedankenstrich('ein-zwei', 8)).toEqual({ text: 'ein-zwei', marke: 8 })
   })
 })

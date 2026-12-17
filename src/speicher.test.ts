@@ -7,7 +7,7 @@ describe('Import und Export', () => {
   const w = { ...leeresWerk(), titel: 'Wahrheit und Wissenschaft' }
   it('liest die eigene Exportdatei unverändert zurück', () => {
     const liste = { ...neueListe('Steiner'), gliederung: 'themen' as const, eintraege: [{ werkId: w.id }] }
-    const d = { werke: [w], verlage: [{ id: 'v', kuerzel: 'goe', namen: [{ abJahr: '', name: 'Verlag am Goetheanum' }], orte: [], schreibweisen: [] }], listen: [liste], themen: [{ id: 't', nummer: 'I.', titel: 'Medien', elternId: '' }] }
+    const d = { werke: [w], verlage: [{ id: 'v', kuerzel: 'goe', namen: [{ abJahr: '', name: 'Verlag am Goetheanum' }], orte: [], schreibweisen: [] }], listen: [liste], themen: [{ id: 't', nummer: 'I.', titel: 'Medien', elternId: '' }], projekt: { quellen: 'Lexikon X', geaendert: '2026-12-16' } }
     expect(importiere(exportiere(d))).toEqual(d)
   })
   it('weist fremde Dateien ab', () => {
@@ -60,6 +60,19 @@ describe('Import und Export', () => {
   it('gleiche Schlagwörter mit anderer Groß- und Kleinschreibung auf einer Karte werden eins', () => {
     const karte = { ...leeresWerk(), schlagwoerter: [{ begriff: 'Freiheit' }, { begriff: 'freiheit' }] }
     expect(migriere({ werke: [karte], verlage: [], listen: [], themen: [] }).werke[0].schlagwoerter).toEqual([{ begriff: 'Freiheit' }])
+  })
+  it('ergänzt älteren Daten das Papierkartei-Häkchen und die Projektnotiz', () => {
+    const { ausPapierkartei: _p, ...karte } = leeresWerk()
+    const v8 = { format: 'bibliographie-datenstamm', version: 8, verlage: [], listen: [], themen: [], werke: [karte] }
+    const d = importiere(JSON.stringify(v8))
+    expect(d.werke[0].ausPapierkartei).toBe(false)
+    expect(d.projekt).toEqual({ quellen: '', geaendert: '' })
+  })
+  it('Projektnotiz: beim Zusammenführen gewinnt die neuere', () => {
+    const alt = { werke: [], verlage: [], listen: [], themen: [], projekt: { quellen: 'alt', geaendert: '2026-01-01' } }
+    const neu = { ...alt, projekt: { quellen: 'neu', geaendert: '2026-02-01' } }
+    expect(zusammenfuehren(alt, neu).projekt?.quellen).toBe('neu')
+    expect(zusammenfuehren(neu, alt).projekt?.quellen).toBe('neu')
   })
   it('ergänzt älteren Karten eine leere Vorlage', () => {
     const { vorlage: _vorlage, ...ohne } = leeresWerk()

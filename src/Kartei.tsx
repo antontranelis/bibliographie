@@ -14,11 +14,13 @@ export interface KarteiSicht {
   nurVorlaeufig: boolean
   /** Nur Karten mit Originalzeile aus einer eingelesenen Liste */
   nurVorlage: boolean
+  /** Nach dem internen Häkchen „aus meiner Papierkartei übernommen“ */
+  papierkartei: 'alle' | 'ja' | 'nein'
   buchstabe: string | null
   gewaehlt: string | null
 }
 
-export const LEERE_SICHT: KarteiSicht = { suche: '', register: 'autor', nurVorlaeufig: false, nurVorlage: false, buchstabe: null, gewaehlt: null }
+export const LEERE_SICHT: KarteiSicht = { suche: '', register: 'autor', nurVorlaeufig: false, nurVorlage: false, papierkartei: 'alle', buchstabe: null, gewaehlt: null }
 
 export interface ListenVorgabe {
   person?: string
@@ -124,6 +126,7 @@ export function Kartei({ werke, themen, sicht, onSicht, onBearbeiten, onListe, o
       (w) =>
         (!sicht.nurVorlaeufig || w.status === 'vorlaeufig') &&
         (!sicht.nurVorlage || Boolean(w.vorlage)) &&
+        (sicht.papierkartei === 'alle' || w.ausPapierkartei === (sicht.papierkartei === 'ja')) &&
         (!s ||
           [
             w.titel,
@@ -139,7 +142,7 @@ export function Kartei({ werke, themen, sicht, onSicht, onBearbeiten, onListe, o
             .toLowerCase()
             .includes(s)),
     )
-  }, [werke, themen, sicht.suche, sicht.nurVorlaeufig, sicht.nurVorlage])
+  }, [werke, themen, sicht.suche, sicht.nurVorlaeufig, sicht.nurVorlage, sicht.papierkartei])
 
   const gruppen = useMemo(() => bildeGruppen(passend, sicht.register, themen), [passend, sicht.register, themen])
   const vorhandeneBuchstaben = useMemo(() => new Set(gruppen.map((g) => g.buchstabe)), [gruppen])
@@ -231,6 +234,14 @@ export function Kartei({ werke, themen, sicht, onSicht, onBearbeiten, onListe, o
           </span>
           <label className="pille">
             <input type="checkbox" checked={sicht.nurVorlaeufig} onChange={(e) => setze({ nurVorlaeufig: e.target.checked })} /> nur vorläufige
+          </label>
+          <label className="pille">
+            Papierkartei{' '}
+            <select aria-label="Papierkartei" value={sicht.papierkartei} onChange={(e) => setze({ papierkartei: e.target.value as KarteiSicht['papierkartei'] })}>
+              <option value="alle">alle</option>
+              <option value="ja">übernommen</option>
+              <option value="nein">noch nicht übernommen</option>
+            </select>
           </label>
           {(sicht.nurVorlage || mitVorlage) && (
             <label className="pille">

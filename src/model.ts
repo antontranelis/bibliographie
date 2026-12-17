@@ -188,6 +188,8 @@ export interface Werk {
   anmerkung: string
   /** Zeile aus einer eingelesenen Liste, solange die Karte nicht sicher zerlegt und nicht fest angelegt ist */
   vorlage: string
+  /** Nur intern: die Angaben stammen von einer Karte der Papierkartei. Wird nie gedruckt. */
+  ausPapierkartei: boolean
   schlagwoerter: Schlagwort[]
   /** Themen aus der Themenordnung, beliebig viele */
   themen: string[]
@@ -273,14 +275,25 @@ export interface Literaturliste {
   geaendert: string
 }
 
+/** Notizen zum ganzen Projekt, nicht zu einer Karte */
+export interface Projekt {
+  /** Systematisch berücksichtigte Quellen: Bücher, deren Bibliographien, und Lexika, die vollständig durchgegangen sind */
+  quellen: string
+  geaendert: string
+}
+
 export interface Datenstamm {
   werke: Werk[]
   verlage: Verlag[]
   listen: Literaturliste[]
   themen: Thema[]
+  /** Fehlt nur vor der Migration */
+  projekt?: Projekt
 }
 
-export const leererDatenstamm = (): Datenstamm => ({ werke: [], verlage: [], listen: [], themen: [] })
+export const leeresProjekt = (): Projekt => ({ quellen: '', geaendert: '' })
+
+export const leererDatenstamm = (): Datenstamm => ({ werke: [], verlage: [], listen: [], themen: [], projekt: leeresProjekt() })
 
 export const personSchluessel = (p: { nachname: string; vorname: string }) => `${p.nachname.trim()}|${p.vorname.trim()}`
 
@@ -333,6 +346,7 @@ export function leeresWerk(): Werk {
     kommentar: '',
     anmerkung: '',
     vorlage: '',
+    ausPapierkartei: false,
     schlagwoerter: [],
     themen: [],
     angelegt: jetzt,

@@ -25,7 +25,7 @@ import {
 import { anzeigeName, findeExakt, nameFuerJahr, ortFuerJahr, ortName, ortsAbweichung, ortswechselEintragen, planeVerlage, type VerlagsGruppe } from './verlag'
 import { auflageLeer } from './entwurf'
 import { Druckzeile } from './Druckzeile'
-import { ausgabeBezeichnung, druckzeile, druckzeileTeile, ersterscheinung, nennen } from './format'
+import { ausgabeBezeichnung, druckzeile, druckzeileTeile, ersterscheinung, mitGedankenstrich, nennen } from './format'
 import { VerlagFeld } from './VerlagFeld'
 import { ZeileKnoepfe } from './ZeileKnoepfe'
 import { ThemenFeld } from './ThemenFeld'
@@ -424,8 +424,21 @@ export function Karteikarte(props: Props) {
             rows={8}
             placeholder="Kommentar, Herkunft, eigenes Exemplar …"
             value={werk.kommentar}
-            onChange={(e) => setze({ kommentar: e.target.value })}
+            onChange={(e) => {
+              const feld = e.target
+              const { text, marke } = mitGedankenstrich(feld.value, feld.selectionStart)
+              // Sofort im Feld ersetzen, damit die Schreibmarke bleibt, wo getippt wurde
+              if (text !== feld.value) {
+                feld.value = text
+                feld.setSelectionRange(marke, marke)
+              }
+              setze({ kommentar: text })
+            }}
           />
+          <p className="hinweis">Zwei Bindestriche ergeben einen Gedankenstrich.</p>
+          <label className="pille papierkartei">
+            <input type="checkbox" checked={werk.ausPapierkartei} onChange={(e) => setze({ ausPapierkartei: e.target.checked })} /> aus meiner Papierkartei übernommen
+          </label>
         </section>
         {seitenleiste}
       </aside>

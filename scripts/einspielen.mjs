@@ -28,7 +28,7 @@ export const gespeichert = (page) =>
             const r = rest.result
             if (!r) return fertig(null)
             const nachId = new Map(werke.result.flat().map((w) => [w.id, w]))
-            fertig({ werke: r.reihenfolge.map((id) => nachId.get(id)), verlage: r.verlage, listen: r.listen, themen: r.themen })
+            fertig({ werke: r.reihenfolge.map((id) => nachId.get(id)), verlage: r.verlage, listen: r.listen, themen: r.themen, projekt: r.projekt })
           }
           t.onerror = () => fehler(t.error)
         }
