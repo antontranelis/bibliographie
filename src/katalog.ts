@@ -56,6 +56,8 @@ export async function sucheImKatalog(autor: string, titel: string, signal?: Abor
   const erfolgreich = ergebnisse.filter((e): e is PromiseFulfilledResult<Treffer[]> => e.status === 'fulfilled')
   if (erfolgreich.length === 0) {
     const grund = (ergebnisse[0] as PromiseRejectedResult).reason
+    // Ein Zeitlimit ist kein Abbruch der Suche: die Oberfläche soll den Fehler zeigen, nicht weiter warten
+    if (grund instanceof DOMException && (grund.name === 'AbortError' || grund.name === 'TimeoutError')) throw new Error('Kein Katalog hat rechtzeitig geantwortet')
     throw grund instanceof Error ? grund : new Error('Kein Katalog erreichbar')
   }
   return gruppiere(ohneDoppelte(erfolgreich.flatMap((e) => e.value)))

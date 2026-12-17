@@ -62,6 +62,14 @@ const vorschlaege = (p) => p.locator('.vorschlag-anzahl').first().waitFor({ time
   await kontext.close()
 }
 
+// 2b. Zweite DNB-Seite antwortet nie: nach dem Zeitlimit der Quelle kommen die Treffer der ersten Seite
+{
+  const { p, kontext } = await suche((p) => p.route('https://services.dnb.de/**', (r) => (seiteEins(r) ? antwort(r) : undefined)))
+  const n = await p.locator('.vorschlag-anzahl').first().waitFor({ timeout: 25000 }).then(() => p.locator('.vorschlag-anzahl').count()).catch(() => 0)
+  pruefe('Hängt eine weitere DNB-Seite, kommen nach dem Zeitlimit die Treffer der ersten', n > 0, `${n} Werke`)
+  await kontext.close()
+}
+
 // 3. Erste DNB-Seite hat einen einmaligen Aussetzer: der zweite Versuch trägt
 {
   let erste = true

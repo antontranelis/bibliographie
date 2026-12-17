@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ohneDoppelte, steinerBibliothek, sucheImKatalog } from './katalog'
 import { leereAuflage } from './model'
@@ -44,6 +45,10 @@ describe('ohneDoppelte', () => {
   })
 })
 
+/** Eine Anfrage, die nie antwortet, bis sie abgebrochen wird */
+const haengt = (init?: RequestInit) =>
+  new Promise<Response>((_, nein) => init?.signal?.addEventListener('abort', () => nein(new DOMException('abgebrochen', 'AbortError'))))
+
 describe('sucheImKatalog', () => {
   afterEach(() => vi.unstubAllGlobals())
   const lobidAntwort = { member: [{ title: 'Die Philosophie der Freiheit', contribution: [{ agent: { label: 'Steiner, Rudolf' }, role: { id: 'x/aut' } }], publication: [{ startDate: '1918' }] }] }
@@ -59,11 +64,26 @@ describe('sucheImKatalog', () => {
   it('eine Quelle, die nicht antwortet, hält die anderen nicht auf', async () => {
     vi.stubGlobal('fetch', (url: string, init?: RequestInit) =>
       url.includes('slsp.ch')
-        ? new Promise((_, nein) => init?.signal?.addEventListener('abort', () => nein(new DOMException('abgebrochen', 'AbortError'))))
+        ? haengt(init)
         : Promise.resolve(url.includes('dnb.de') ? new Response('', { status: 503 }) : new Response(JSON.stringify(lobidAntwort), { status: 200 })),
     )
     const r = await sucheImKatalog('Steiner', 'Philosophie der Freiheit', undefined, 50)
     expect(r).toHaveLength(1)
+  })
+  it('läuft die zweite DNB-Seite ins Zeitlimit, bleiben die Treffer der ersten', async () => {
+    const seite = readFileSync(new URL('../scripts/fixtures/dnb-seite.xml', import.meta.url), 'utf8')
+    vi.stubGlobal('fetch', (url: string, init?: RequestInit) => {
+      if (url.includes('dnb.de') && !url.includes('startRecord=1&')) return haengt(init)
+      return Promise.resolve(url.includes('dnb.de') ? new Response(seite) : new Response('', { status: 503 }))
+    })
+    const r = await sucheImKatalog('Steiner', 'Philosophie der Freiheit', undefined, 50)
+    expect(r.length).toBeGreaterThan(0)
+  })
+  it('antwortet keine Quelle rechtzeitig, kommt ein Fehler, kein Abbruch', async () => {
+    vi.stubGlobal('fetch', (_url: string, init?: RequestInit) => haengt(init))
+    const fehler = await sucheImKatalog('Steiner', 'Philosophie der Freiheit', undefined, 50).catch((e: Error) => e)
+    expect(fehler).toBeInstanceOf(Error)
+    expect((fehler as Error).name).not.toBe('AbortError')
   })
   it('meldet einen Fehler, wenn beide ausfallen', async () => {
     vi.stubGlobal('fetch', async () => new Response('', { status: 503 }))

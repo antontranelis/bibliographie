@@ -134,6 +134,8 @@ const HOECHSTENS = 300
 const ZWEITER_VERSUCH = 400
 
 const istAbbruch = (e: unknown) => e instanceof DOMException && e.name === 'AbortError'
+/** Abgebrochen wegen des Zeitlimits der Quelle (katalog.ts), nicht weil die Suche nicht mehr gebraucht wird */
+const nurZeitlimit = (signal?: AbortSignal) => signal?.reason instanceof DOMException && signal.reason.name === 'TimeoutError'
 
 /**
  * Ausgaben aus der Deutschen Nationalbibliothek, bis zu drei Seiten zu je 100 Datensätzen.
@@ -165,7 +167,8 @@ export async function sucheDnb(autor: string, titel: string, signal?: AbortSigna
   const weitere = []
   for (let start = SEITE + 1; start <= Math.min(gesamt, HOECHSTENS); start += SEITE) weitere.push(seite(start))
   const ergebnisse = await Promise.allSettled(weitere)
-  if (signal?.aborted) throw new DOMException('abgebrochen', 'AbortError')
+  // Nach dem Zeitlimit zählt, was schon da ist; nur eine abgebrochene Suche liefert nichts
+  if (signal?.aborted && !nurZeitlimit(signal)) throw new DOMException('abgebrochen', 'AbortError')
   const texte = [erste, ...ergebnisse.flatMap((e) => (e.status === 'fulfilled' ? [e.value] : []))]
   return texte.flatMap(leseMarc).map((d) => trefferAusMarc(d)).filter((t): t is Treffer => t !== null)
 }
