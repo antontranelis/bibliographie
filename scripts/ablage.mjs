@@ -16,6 +16,7 @@ const seite = async () => {
   p.on('pageerror', (e) => fehler.push(e.message))
   await p.route('https://lobid.org/**', (r) => r.abort())
   await p.route('https://services.dnb.de/**', (r) => r.abort())
+  await p.route('https://swisscovery.slsp.ch/**', (r) => r.abort())
   await p.goto(url)
   return p
 }

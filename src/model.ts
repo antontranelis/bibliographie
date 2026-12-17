@@ -65,7 +65,7 @@ export interface Auflage {
   /** In der Literaturliste nennen; leer = erste Auflage der Ausgabe oder bearbeitete Auflage */
   inListe?: boolean
   isbn: string
-  quelle?: { katalog: 'lobid' | 'dnb'; id: string }
+  quelle?: { katalog: 'lobid' | 'dnb' | 'slsp'; id: string }
 }
 
 export type AusgabeArt =

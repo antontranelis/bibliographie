@@ -14,6 +14,7 @@ async function seite({ katalog = false } = {}) {
   if (!katalog) {
     await page.route('https://lobid.org/**', (r) => r.abort())
     await page.route('https://services.dnb.de/**', (r) => r.abort())
+    await page.route('https://swisscovery.slsp.ch/**', (r) => r.abort())
   }
   await page.goto(url)
   await leere(page)

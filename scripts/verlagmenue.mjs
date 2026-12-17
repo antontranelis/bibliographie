@@ -17,6 +17,7 @@ for (const [breite, hoehe] of [[1360, 900], [390, 844], [1024, 560]]) {
   page.on('pageerror', (e) => fehler.push(e.message))
   await page.route('https://lobid.org/**', (r) => r.abort())
   await page.route('https://services.dnb.de/**', (r) => r.abort())
+  await page.route('https://swisscovery.slsp.ch/**', (r) => r.abort())
   await page.goto(url)
   await spieleEin(page, { werke: [], verlage, listen: [] })
   const feld = page.getByLabel('Verlag', { exact: true }).first()

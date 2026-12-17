@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ohneDoppelte, sucheImKatalog } from './katalog'
+import { ohneDoppelte, steinerBibliothek, sucheImKatalog } from './katalog'
 import { leereAuflage } from './model'
 import type { Treffer } from './lobid'
 
@@ -59,5 +59,12 @@ describe('sucheImKatalog', () => {
   it('meldet einen Fehler, wenn beide ausfallen', async () => {
     vi.stubGlobal('fetch', async () => new Response('', { status: 503 }))
     await expect(sucheImKatalog('Steiner', 'Philosophie der Freiheit')).rejects.toThrow('503')
+  })
+})
+
+describe('steinerBibliothek', () => {
+  it('öffnet die Suche der Rudolf Steiner Bibliothek mit Nachname und Titel', () => {
+    expect(steinerBibliothek('Lauer', 'I.P.V. Troxler')).toBe('https://bibliothek.rudolfsteinerhaus.org/Mediensuche/Einfache-Suche?search=Lauer%20I.P.V.%20Troxler')
+    expect(steinerBibliothek('', '')).toBe('')
   })
 })

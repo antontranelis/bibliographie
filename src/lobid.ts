@@ -65,7 +65,7 @@ export function besteIsbn(kandidaten: string[]): string {
 
 export function seitenAusUmfang(extent: string): { seiten: string; roemisch: string } {
   const roem = extent.match(/^\s*([IVXLC]+)\s*,/)
-  const s = extent.match(/(\d+)\s*(?:S\.|Seiten)/)
+  const s = extent.match(/(\d+)\s*(?:S\.|Seiten|p\.|pages)/)
   return { seiten: s ? s[1] : '', roemisch: roem ? roem[1] : '' }
 }
 

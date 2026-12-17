@@ -5,6 +5,8 @@ import { readFileSync } from 'node:fs'
 import { chromium } from 'playwright-core'
 
 const DNB = readFileSync(new URL('./fixtures/dnb-seite.xml', import.meta.url), 'utf8')
+// Aus swisscovery aufgezeichnet: Lauer, Hans Erhard, Titel „Troxler“
+const SCHWEIZ = readFileSync(new URL('./fixtures/slsp-troxler.xml', import.meta.url), 'utf8')
 const antwort = (r) => r.fulfill({ status: 200, contentType: 'application/xml', body: DNB })
 const seiteEins = (r) => new URL(r.request().url()).searchParams.get('startRecord') === '1'
 
@@ -20,6 +22,7 @@ async function suche(einrichten) {
   p.on('pageerror', (e) => fehler.push(e.message))
   await p.route('https://lobid.org/**', (r) => r.fulfill({ status: 404, body: 'Not Found' }))
   await p.route('https://services.dnb.de/**', antwort)
+  await p.route('https://swisscovery.slsp.ch/**', (r) => r.abort('internetdisconnected'))
   await einrichten?.(p)
   await p.goto(url)
   await p.getByLabel('Nachname, Person 1').fill('Steiner')
@@ -28,6 +31,18 @@ async function suche(einrichten) {
   return { p, kontext }
 }
 const vorschlaege = (p) => p.locator('.vorschlag-anzahl').first().waitFor({ timeout: 20000 }).then(() => p.locator('.vorschlag-anzahl').count()).catch(() => 0)
+
+// 0. DNB und lobid fallen aus: swisscovery allein liefert Vorschläge
+{
+  const { p, kontext } = await suche(async (p) => {
+    await p.route('https://services.dnb.de/**', (r) => r.abort('internetdisconnected'))
+    await p.route('https://swisscovery.slsp.ch/**', (r) => r.fulfill({ status: 200, contentType: 'application/xml', body: SCHWEIZ }))
+  })
+  const n = await vorschlaege(p)
+  const text = n ? await p.locator('.vorschlag-anzahl').first().locator('..').innerText() : ''
+  pruefe('Ohne DNB und lobid kommen Vorschläge aus swisscovery', n > 0 && /Troxler/.test(await p.locator('body').innerText()), `${n} Werke ${text.slice(0, 60)}`)
+  await kontext.close()
+}
 
 // 1. lobid fällt aus: die DNB allein liefert Vorschläge
 {
@@ -75,6 +90,27 @@ const vorschlaege = (p) => p.locator('.vorschlag-anzahl').first().waitFor({ time
   if (da) await knopf.click()
   const n = await vorschlaege(p)
   pruefe('Noch einmal versuchen bringt Vorschläge', n > 0, `${n} Werke`)
+  await kontext.close()
+}
+
+// 5. Rudolf Steiner Bibliothek Stuttgart: Link öffnet deren Suche mit Nachname und Titel
+{
+  const kontext = await browser.newContext({ viewport: { width: 1360, height: 900 } })
+  const p = await kontext.newPage()
+  await p.route('https://lobid.org/**', (r) => r.abort())
+  await p.route('https://services.dnb.de/**', (r) => r.abort())
+  await p.route('https://swisscovery.slsp.ch/**', (r) => r.abort())
+  await p.goto(url)
+  // Erst tippen, wenn das Fenster schreiben darf; bis dahin ist die Oberfläche gesperrt
+  await p.locator('.app-inhalt:not([inert])').waitFor()
+  const link = p.getByRole('link', { name: /Rudolf Steiner Bibliothek/ })
+  pruefe('Ohne Angaben kein Link nach Stuttgart', (await link.count()) === 0)
+  await p.getByLabel('Nachname, Person 1').fill('Lauer')
+  await p.getByRole('combobox', { name: 'Titel' }).fill('Troxler')
+  await p.keyboard.press('Escape')
+  const ziel = await link.getAttribute('href')
+  pruefe('Link nach Stuttgart mit Nachname und Titel', ziel === 'https://bibliothek.rudolfsteinerhaus.org/Mediensuche/Einfache-Suche?search=Lauer%20Troxler' && (await link.getAttribute('target')) === '_blank', ziel)
+  if (process.argv[3]) await p.locator('.kopfangaben').screenshot({ path: `${process.argv[3]}/stuttgart-link.png` })
   await kontext.close()
 }
 

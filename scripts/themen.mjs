@@ -13,6 +13,7 @@ page.on('pageerror', (e) => fehler.push(e.message))
 page.on('dialog', (d) => d.accept())
 await page.route('https://lobid.org/**', (r) => r.abort())
 await page.route('https://services.dnb.de/**', (r) => r.abort())
+await page.route('https://swisscovery.slsp.ch/**', (r) => r.abort())
 await page.goto(url)
 const daten = async () => {
   await page.waitForTimeout(500)

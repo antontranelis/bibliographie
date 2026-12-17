@@ -1,7 +1,8 @@
 import { sucheDnb } from './dnb'
+import { sucheSchweiz } from './schweiz'
 import { gruppiere, istIsbn, sucheLobid, type Treffer, type WerkVorschlag } from './lobid'
 
-// Fragt Deutsche Nationalbibliothek und hbz-Verbundkatalog gleichzeitig und führt die Ausgaben zusammen.
+// Fragt Deutsche Nationalbibliothek, hbz-Verbundkatalog und swisscovery gleichzeitig und führt die Ausgaben zusammen.
 
 const textNormal = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
 
@@ -27,11 +28,20 @@ export function ohneDoppelte(treffer: Treffer[]): Treffer[] {
 }
 
 export async function sucheImKatalog(autor: string, titel: string, signal?: AbortSignal): Promise<WerkVorschlag[]> {
-  const ergebnisse = await Promise.allSettled([sucheDnb(autor, titel, signal), sucheLobid(autor, titel, signal)])
+  const ergebnisse = await Promise.allSettled([sucheDnb(autor, titel, signal), sucheLobid(autor, titel, signal), sucheSchweiz(autor, titel, signal)])
   const erfolgreich = ergebnisse.filter((e): e is PromiseFulfilledResult<Treffer[]> => e.status === 'fulfilled')
   if (erfolgreich.length === 0) {
     const grund = (ergebnisse[0] as PromiseRejectedResult).reason
     throw grund instanceof Error ? grund : new Error('Kein Katalog erreichbar')
   }
   return gruppiere(ohneDoppelte(erfolgreich.flatMap((e) => e.value)))
+}
+
+/**
+ * Suche in der Rudolf Steiner Bibliothek Stuttgart (Rudolf Steiner Haus), viele Aufsätze anthroposophischer Autoren.
+ * Ihr Katalog hat keine Schnittstelle für Programme; die Suche öffnet sich deshalb im Browser.
+ */
+export function steinerBibliothek(nachname: string, titel: string): string {
+  const begriffe = [nachname, titel].map((s) => s.trim()).filter(Boolean).join(' ')
+  return begriffe ? `https://bibliothek.rudolfsteinerhaus.org/Mediensuche/Einfache-Suche?search=${encodeURIComponent(begriffe)}` : ''
 }

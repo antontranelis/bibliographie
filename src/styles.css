@@ -68,6 +68,7 @@ kbd {
   font: 600 14px/1.2 var(--sans); color: var(--blau); background: none; border: 0; padding: 6px 0;
 }
 .textknopf:hover:not(:disabled) { color: var(--blau-dunkel); text-decoration: underline; }
+.fremdsuche { align-self: flex-start; font-size: 14px; text-decoration: none; }
 .textknopf.leise { color: var(--leise); }
 .klein-knopf { font: 600 13px/1 var(--sans); border: 1px solid #d9b970; background: #fff; border-radius: 5px; padding: 7px 10px; }
 .klein-knopf[aria-pressed='true'] { background: var(--ocker); border-color: var(--ocker); color: #fff; }
