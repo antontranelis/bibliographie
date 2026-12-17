@@ -104,10 +104,11 @@ function auflagenNummer(a: Auflage): string {
 
 const gefuellt = (a: Auflage) => Boolean(a.jahr.trim() || a.ort.trim() || a.verlag.trim())
 
-/** Ort, im Muster „verlag“ mit Verlag davor. */
-function ortsangabe(a: Auflage, stil: Stil): string {
+/** Ort, im Muster „verlag“ mit Verlag davor. Ein Selbstverlag ohne Verlagsangabe heißt dort „Selbstverlag“. */
+function ortsangabe(a: Auflage, stil: Stil, selbstverlag = false): string {
   const ort = a.ort.trim()
-  return stil.muster === 'verlag' ? [a.verlag.trim(), ort].filter(Boolean).join(', ') : ort
+  const verlag = a.verlag.trim() || (selbstverlag ? 'Selbstverlag' : '')
+  return stil.muster === 'verlag' ? [verlag, ort].filter(Boolean).join(', ') : ort
 }
 
 function anhang(a: Auflage, stil: Stil): string {
@@ -161,7 +162,7 @@ function ausgabenTeile(werk: Werk, stil: Stil): Teil[] {
     const auflagen = gedruckteAuflagen(ausgabe, stil, i === 0)
     if (auflagen.length === 0) return
     const ortWenn = (a: Auflage) => {
-      const ort = ortsangabe(a, stil)
+      const ort = ortsangabe(a, stil, werk.art === 'selbstverlag')
       const neu = ort && ort !== letzterOrt ? ort : ''
       if (ort) letzterOrt = ort
       return neu
@@ -175,15 +176,18 @@ function ausgabenTeile(werk: Werk, stil: Stil): Teil[] {
       const hochschule = ausgabe.art === 'hochschulschrift' && !ausgabe.bezeichnung.trim() ? ausgabe.hochschule.trim() : ''
       const bez = [ausgabeBezeichnung(ausgabe), hochschule].filter(Boolean).join(', ')
       const eigenerTitel = ausgabe.titel.trim()
+      const name = unterDemNamen(ausgabe)
       teile.push(klar('; '))
       if (eigenerTitel) {
         if (bez) teile.push(klar(`${bez}: `))
         teile.push(...titelTeile(ausgabe.titel, ausgabe.untertitel, stil))
+        if (name) teile.push(klar(` ${name}`))
         const imp = impressum(erste, stil, ortWenn(erste))
         if (imp) teile.push(klar(`, ${imp}`))
       } else {
         const imp = impressum(erste, stil, ortWenn(erste))
-        teile.push(klar([bez, imp].filter(Boolean).join(hochschule ? ', ' : ' ')))
+        const kopf = [bez, name].filter(Boolean).join(' ')
+        teile.push(klar([kopf, imp].filter(Boolean).join(hochschule ? ', ' : ' ')))
       }
     }
     const zusatz = ausgabe.zusatz.trim()
@@ -228,6 +232,15 @@ const SONDERFORMEN: Partial<Record<string, string>> = {
   hochschulschrift: 'Hochschulschrift',
   manuskript: 'Unveröffentlichtes Manuskript',
   typoskript: 'Unveröffentlichtes Typoskript',
+  vortrag: 'Vortrag',
+  brief: 'Brief',
+  festschrift: 'Festschrift',
+}
+
+/** Erschien eine Ausgabe unter einem abweichenden Autorennamen: „(unter dem Namen H. E. Lauer)“ */
+function unterDemNamen(ausgabe: Ausgabe | undefined): string {
+  const name = ausgabe?.unterName.trim()
+  return name ? `(unter dem Namen ${name})` : ''
 }
 
 /**
@@ -239,7 +252,10 @@ function sonderform(werk: Werk): string {
   const form = (erste && erste.art !== 'erstausgabe' ? SONDERFORMEN[erste.art] : undefined) ?? SONDERFORMEN[werk.art]
   if (!form) return ''
   const hochschule = form === 'Hochschulschrift' ? (erste?.hochschule.trim() ?? '') : ''
-  return hochschule ? `${form}, ${hochschule}` : form
+  if (hochschule) return `${form}, ${hochschule}`
+  // Vortrag und Brief mit ihrem Datum: „Vortrag vom 12.3.1923“
+  const datum = form === 'Vortrag' || form === 'Brief' ? werk.datum.trim() : ''
+  return datum ? `${form} vom ${datum}` : form
 }
 
 /** Eine Zeile der Literaturliste, in Teile mit Auszeichnung zerlegt. */
@@ -254,6 +270,8 @@ export function druckzeileTeile(werk: Werk, stil: Stil = STANDARD_STIL): Teil[] 
   } else {
     const sonder = sonderform(werk)
     if (sonder) teile.push(klar(` (${sonder})`))
+    const name = unterDemNamen(werk.ausgaben[0])
+    if (name) teile.push(klar(` ${name}`))
     teile.push(...ausgabenTeile(werk, stil))
   }
 

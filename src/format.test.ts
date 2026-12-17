@@ -52,6 +52,29 @@ describe('Listenformat', () => {
     // Ein gewöhnliches Buch bleibt ohne Klammer
     expect(druckzeile(werk({ personen: [lauer], titel: 'Buch', auflagen: [basel] }))).toBe('Hans Erhard Lauer: Buch, Basel 1922')
   })
+  it('Vortrag und Brief mit Datum, Festschrift in Klammern; Selbstverlag nur als Verlagsname (Jens, Dezember)', () => {
+    const lauer = person('Hans Erhard', 'Lauer')
+    const basel = [auflage({ ort: 'Basel', jahr: '1950' })]
+    expect(druckzeile(werk({ art: 'vortrag', datum: '12.3.1923', personen: [lauer], titel: 'Über Troxler', auflagen: basel }))).toBe('Hans Erhard Lauer: Über Troxler (Vortrag vom 12.3.1923), Basel 1950')
+    expect(druckzeile(werk({ art: 'brief', datum: '4.5.1931', personen: [lauer], titel: 'An Marie Steiner', auflagen: [] }))).toBe('Hans Erhard Lauer: An Marie Steiner (Brief vom 4.5.1931)')
+    expect(druckzeile(werk({ art: 'vortrag', personen: [lauer], titel: 'Ohne Datum', auflagen: [] }))).toBe('Hans Erhard Lauer: Ohne Datum (Vortrag)')
+    expect(druckzeile(werk({ art: 'festschrift', personen: [lauer], titel: 'Zum 70.', auflagen: basel }))).toBe('Hans Erhard Lauer: Zum 70. (Festschrift), Basel 1950')
+    // Selbstverlag: keine Klammer; mit Verlag gedruckt steht „Selbstverlag“, auch ohne Ort
+    const privat = werk({ art: 'selbstverlag', personen: [lauer], titel: 'Privat', auflagen: [auflage({ jahr: '1960' })] })
+    expect(druckzeile(privat)).toBe('Hans Erhard Lauer: Privat, 1960')
+    expect(druckzeile(privat, { ...STANDARD_STIL, muster: 'verlag' })).toBe('Hans Erhard Lauer: Privat. Selbstverlag 1960')
+  })
+  it('unter anderem Namen: der übliche Name vorn, die abweichende Form in Klammern hinter dem Titel (Jens, Dezember)', () => {
+    const lauer = person('Hans Erhard', 'Lauer')
+    const erste = werk({ personen: [lauer], titel: 'Troxler', ausgaben: [ausgabe({ unterName: 'H. E. Lauer', auflagen: [auflage({ ort: 'Basel', jahr: '1922' })] })] })
+    expect(druckzeile(erste)).toBe('Hans Erhard Lauer: Troxler (unter dem Namen H. E. Lauer), Basel 1922')
+    const spaeter = werk({
+      personen: [lauer],
+      titel: 'Troxler',
+      ausgaben: [ausgabe({ auflagen: [auflage({ ort: 'Basel', jahr: '1922' })] }), ausgabe({ art: 'neuausgabe', unterName: 'Erhard Lauer', auflagen: [auflage({ ort: 'Zürich', jahr: '1950' })] })],
+    })
+    expect(druckzeile(spaeter, { ...STANDARD_STIL, auflagen: 'alle' })).toBe('Hans Erhard Lauer: Troxler, Basel 1922; Neuausgabe (unter dem Namen Erhard Lauer) Zürich 1950')
+  })
   it('mehrere Personen mit Schrägstrich ohne Leerzeichen (Nr. 11)', () => {
     const w = werk({ personen: [person('Max', 'Mack'), person('Ewald Andrè', 'Dupont')], titel: 'Die zappelnde Leinwand', untertitel: 'Ein Filmbuch', auflagen: [{ ...leereAuflage(), ort: 'Berlin', jahr: '1916' }] })
     expect(druckzeile(w)).toBe('Max Mack/Ewald Andrè Dupont: Die zappelnde Leinwand. Ein Filmbuch, Berlin 1916')

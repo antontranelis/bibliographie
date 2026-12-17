@@ -135,6 +135,8 @@ export interface Ausgabe {
   zusatz: string
   /** Bei einer Hochschulschrift: die Hochschule, etwa „Universität Basel“ */
   hochschule: string
+  /** Erschien die Ausgabe unter einem abweichenden Autorennamen, diese Form, etwa „H. E. Lauer“ */
+  unterName: string
   mitwirkende: Mitwirkung[]
   auflagen: Auflage[]
 }
@@ -190,6 +192,8 @@ export interface Werk {
   anmerkung: string
   /** Zeile aus einer eingelesenen Liste, solange die Karte nicht sicher zerlegt und nicht fest angelegt ist */
   vorlage: string
+  /** Bei Vortrag und Brief: der Tag, frei geschrieben, etwa „12.3.1923“; steht in der Liste „(Vortrag vom …)“ */
+  datum: string
   /** Nur intern: die Angaben stammen von einer Karte der Papierkartei. Wird nie gedruckt. */
   ausPapierkartei: boolean
   schlagwoerter: Schlagwort[]
@@ -320,7 +324,7 @@ export function leereAuflage(): Auflage {
 }
 
 export function leereAusgabe(art: AusgabeArt = 'erstausgabe'): Ausgabe {
-  return { id: neueId(), art, sprache: '', bezeichnung: '', titel: '', untertitel: '', zusatz: '', hochschule: '', mitwirkende: [], auflagen: [leereAuflage()] }
+  return { id: neueId(), art, sprache: '', bezeichnung: '', titel: '', untertitel: '', zusatz: '', hochschule: '', unterName: '', mitwirkende: [], auflagen: [leereAuflage()] }
 }
 
 /** Alle Auflagen aller Ausgaben in ihrer Reihenfolge. */
@@ -348,6 +352,7 @@ export function leeresWerk(): Werk {
     kommentar: '',
     anmerkung: '',
     vorlage: '',
+    datum: '',
     ausPapierkartei: false,
     schlagwoerter: [],
     themen: [],

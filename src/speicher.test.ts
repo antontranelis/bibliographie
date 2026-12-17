@@ -68,6 +68,14 @@ describe('Import und Export', () => {
     expect(d.werke[0].ausPapierkartei).toBe(false)
     expect(d.projekt).toEqual({ quellen: '', geaendert: '' })
   })
+  it('ergänzt älteren Karten das Datum und älteren Ausgaben den abweichenden Namen', () => {
+    const { datum: _d, ...karte } = leeresWerk()
+    const { unterName: _u, ...ausgabe } = leereAusgabe()
+    const v9 = { format: 'bibliographie-datenstamm', version: 9, verlage: [], listen: [], themen: [], werke: [{ ...karte, ausgaben: [ausgabe] }] }
+    const d = importiere(JSON.stringify(v9))
+    expect(d.werke[0].datum).toBe('')
+    expect(d.werke[0].ausgaben[0].unterName).toBe('')
+  })
   it('Projektnotiz: beim Zusammenführen gewinnt die neuere', () => {
     const alt = { werke: [], verlage: [], listen: [], themen: [], projekt: { quellen: 'alt', geaendert: '2026-01-01' } }
     const neu = { ...alt, projekt: { quellen: 'neu', geaendert: '2026-02-01' } }

@@ -18,6 +18,7 @@ function werk(teil: Partial<Werk>): Werk {
     ersterscheinung: '',
     kommentar: '',
     anmerkung: '',
+    datum: '',
     ausPapierkartei: false,
     vorlage: '',
     schlagwoerter: [],

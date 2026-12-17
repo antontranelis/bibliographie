@@ -306,6 +306,14 @@ export function Karteikarte(props: Props) {
               </label>
               <input id={`${listeId}-untertitel`} ref={untertitelFeld} className="eingabe serif" value={werk.untertitel} onChange={(e) => setze({ untertitel: e.target.value })} />
             </div>
+            {(werk.art === 'vortrag' || werk.art === 'brief') && (
+              <div className="feld">
+                <label className="lab" htmlFor={`${listeId}-datum`}>
+                  Datum {werk.art === 'vortrag' ? 'des Vortrags' : 'des Briefs'}
+                </label>
+                <input id={`${listeId}-datum`} className="eingabe serif" value={werk.datum} placeholder="etwa: 12.3.1923" onChange={(e) => setze({ datum: e.target.value })} />
+              </div>
+            )}
             {stuttgart && (
               <a className="textknopf fremdsuche" href={stuttgart} target="_blank" rel="noopener noreferrer">
                 In der Rudolf Steiner Bibliothek Stuttgart suchen ↗
@@ -580,9 +588,10 @@ function AusgabenFeld({
               hochschule={hochschule}
             />
           )}
-          {!mehrere && hochschule && (
+          {!mehrere && (
             <div className="ausgabe-zeile">
-              <HochschuleFeld wert={ausgabe.hochschule} onAendern={(h) => setzeAusgabe(i, { hochschule: h })} />
+              {hochschule && <HochschuleFeld wert={ausgabe.hochschule} onAendern={(h) => setzeAusgabe(i, { hochschule: h })} />}
+              <UnterNamenFeld wert={ausgabe.unterName} onAendern={(n) => setzeAusgabe(i, { unterName: n })} />
             </div>
           )}
           <div className="tabelle-rahmen">
@@ -717,6 +726,23 @@ function HochschuleFeld({ wert, onAendern }: { wert: string; onAendern: (h: stri
   )
 }
 
+/** Erschien die Ausgabe unter anderem Namen: steht in der Liste „(unter dem Namen …)“. Geschlossen, solange leer. */
+function UnterNamenFeld({ wert, onAendern }: { wert: string; onAendern: (n: string) => void }) {
+  const [offen, setOffen] = useState(false)
+  if (!offen && !wert)
+    return (
+      <button type="button" className="textknopf leise" onClick={() => setOffen(true)}>
+        + unter anderem Namen erschienen
+      </button>
+    )
+  return (
+    <label>
+      <span className="lab">Hier unter dem Namen</span>
+      <input className="eingabe serif" value={wert} placeholder="etwa: H. E. Lauer" autoFocus={offen && !wert} onChange={(e) => onAendern(e.target.value)} />
+    </label>
+  )
+}
+
 function AusgabeKopf({
   ausgabe,
   nummer,
@@ -757,6 +783,7 @@ function AusgabeKopf({
           </label>
         )}
         {hochschule && <HochschuleFeld wert={ausgabe.hochschule} onAendern={(h) => onAendern({ hochschule: h })} />}
+        <UnterNamenFeld wert={ausgabe.unterName} onAendern={(n) => onAendern({ unterName: n })} />
         {nummer > 1 && (
           <label>
             <span className="lab">In der Liste eingeleitet mit</span>
