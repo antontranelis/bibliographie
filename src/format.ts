@@ -134,9 +134,12 @@ function folgeauflage(a: Auflage, stil: Stil, ort: string): string {
 /** Ob eine Auflage in der Liste genannt wird, solange nichts anderes markiert ist. */
 export const nennen = (a: Auflage, erste: boolean): boolean => a.inListe ?? (erste || Boolean(a.bearbeitung.trim()))
 
-/** Auflagen einer Ausgabe in der Druckzeile. Die erste Ausgabe behält immer ein Impressum. */
-function gedruckteAuflagen(ausgabe: Ausgabe, stil: Stil, ersteAusgabe: boolean): Auflage[] {
-  const auflagen = ausgabe.auflagen.filter(gefuellt)
+/**
+ * Auflagen einer Ausgabe in der Druckzeile. Die erste Ausgabe behält immer ein Impressum. Bei einem Selbstverlag mit
+ * Verlag im Druck zählt auch eine leere erste Auflage: sie steht als „Selbstverlag“.
+ */
+function gedruckteAuflagen(ausgabe: Ausgabe, stil: Stil, ersteAusgabe: boolean, selbstverlag = false): Auflage[] {
+  const auflagen = ausgabe.auflagen.filter((a, i) => gefuellt(a) || (i === 0 && selbstverlag && stil.muster === 'verlag'))
   if (stil.auflagen === 'alle') return auflagen
   if (stil.auflagen === 'erste') return auflagen.slice(0, 1)
   const genannt = auflagen.filter((a, i) => nennen(a, i === 0))
@@ -159,7 +162,7 @@ function ausgabenTeile(werk: Werk, stil: Stil): Teil[] {
   let letzterOrt = ''
   werk.ausgaben.forEach((ausgabe, i) => {
     if (stil.auflagen === 'erste' && i > 0) return
-    const auflagen = gedruckteAuflagen(ausgabe, stil, i === 0)
+    const auflagen = gedruckteAuflagen(ausgabe, stil, i === 0, werk.art === 'selbstverlag')
     if (auflagen.length === 0) return
     const ortWenn = (a: Auflage) => {
       const ort = ortsangabe(a, stil, werk.art === 'selbstverlag')

@@ -63,6 +63,12 @@ describe('Listenformat', () => {
     const privat = werk({ art: 'selbstverlag', personen: [lauer], titel: 'Privat', auflagen: [auflage({ jahr: '1960' })] })
     expect(druckzeile(privat)).toBe('Hans Erhard Lauer: Privat, 1960')
     expect(druckzeile(privat, { ...STANDARD_STIL, muster: 'verlag' })).toBe('Hans Erhard Lauer: Privat. Selbstverlag 1960')
+    // Auch ganz ohne Ort und Jahr (Review #42)
+    const leer = werk({ art: 'selbstverlag', personen: [lauer], titel: 'Privat', auflagen: [auflage({})] })
+    expect(druckzeile(leer, { ...STANDARD_STIL, muster: 'verlag' })).toBe('Hans Erhard Lauer: Privat. Selbstverlag')
+    expect(druckzeile(leer)).toBe('Hans Erhard Lauer: Privat')
+    const zwei = werk({ art: 'selbstverlag', personen: [lauer], titel: 'Privat', auflagen: [auflage({}), auflage({})] })
+    expect(druckzeile(zwei, { ...STANDARD_STIL, muster: 'verlag', auflagen: 'alle' })).toBe('Hans Erhard Lauer: Privat. Selbstverlag')
   })
   it('unter anderem Namen: der übliche Name vorn, die abweichende Form in Klammern hinter dem Titel (Jens, Dezember)', () => {
     const lauer = person('Hans Erhard', 'Lauer')
