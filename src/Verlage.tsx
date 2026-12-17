@@ -10,13 +10,17 @@ interface Props {
 }
 
 /** Ein Verlag, in den noch nichts eingetragen ist */
-const istLeer = (v: Verlag) => !v.kuerzel.trim() && v.namen.every((n) => !n.name.trim() && !n.abJahr.trim()) && v.orte.every((o) => !o.ort.trim() && !o.abJahr.trim())
+const istLeer = (v: Verlag) =>
+  !v.kuerzel.trim() && v.schreibweisen.length === 0 && v.namen.every((n) => !n.name.trim() && !n.abJahr.trim()) && v.orte.every((o) => !o.ort.trim() && !o.abJahr.trim())
 
-/** Ohne leere Verlage und ohne leere Zusatzzeilen bei Namen und Orten: was versehentlich geöffnet wurde. */
-export function ohneLeeres(verlage: Verlag[]): Verlag[] {
+/**
+ * Ohne versehentlich Geöffnetes: leere Zusatzzeilen bei Namen und Orten, und leere Verlage, aber nur die eben hier
+ * angelegten Entwürfe. Ein Verlag, der schon da war, wird nie still entfernt, auch wenn er leer geworden ist.
+ */
+export function ohneLeeres(verlage: Verlag[], entwuerfe: ReadonlySet<string>): Verlag[] {
   const zeileVoll = (x: { abJahr: string }, inhalt: string, i: number) => i === 0 || x.abJahr.trim() || inhalt.trim()
   return verlage
-    .filter((v) => !istLeer(v))
+    .filter((v) => !(entwuerfe.has(v.id) && istLeer(v)))
     .map((v) => {
       const namen = v.namen.filter((n, i) => zeileVoll(n, n.name, i))
       const orte = v.orte.filter((o, i) => zeileVoll(o, o.ort, i))
@@ -28,10 +32,15 @@ export function Verlage({ verlage, werke, onAendern }: Props) {
   const [suche, setSuche] = useState('')
   const setze = (id: string, teil: Partial<Verlag>) => onAendern(verlage.map((v) => (v.id === id ? { ...v, ...teil } : v)))
 
+  // Hier angelegte, noch unbenutzte Verlage: nur sie lassen sich verwerfen und werden still weggeräumt
+  const entwuerfe = useRef(new Set<string>())
+  const entwurf = (v: Verlag) => entwuerfe.current.has(v.id) && !verwendet.get(v.id) && istLeer(v)
+
   // Versehentlich Geöffnetes wegräumen: mit Esc und beim Verlassen der Verlage
   const aufraeumen = useRef(() => {})
   aufraeumen.current = () => {
-    const sauber = ohneLeeres(verlage)
+    const benutzt = new Set(verwendet.keys())
+    const sauber = ohneLeeres(verlage, new Set([...entwuerfe.current].filter((id) => !benutzt.has(id))))
     if (sauber.length !== verlage.length || sauber.some((v, i) => v !== verlage[i])) onAendern(sauber)
   }
   useEffect(() => {
@@ -72,9 +81,11 @@ export function Verlage({ verlage, werke, onAendern }: Props) {
         <button
           type="button"
           className="knopf haupt"
-          onClick={() =>
-            onAendern([{ id: neueId(), kuerzel: '', namen: [{ abJahr: '', name: '' }], orte: [{ abJahr: '', ort: '', wechselImJahr: false }], schreibweisen: [] }, ...verlage])
-          }
+          onClick={() => {
+            const id = neueId()
+            entwuerfe.current.add(id)
+            onAendern([{ id, kuerzel: '', namen: [{ abJahr: '', name: '' }], orte: [{ abJahr: '', ort: '', wechselImJahr: false }], schreibweisen: [] }, ...verlage])
+          }}
         >
           + Neuer Verlag
         </button>
@@ -95,7 +106,7 @@ export function Verlage({ verlage, werke, onAendern }: Props) {
                 <input className="eingabe" value={v.kuerzel} onChange={(e) => setze(v.id, { kuerzel: e.target.value })} />
               </label>
               <span className="leise klein">{anzahl === 0 ? 'auf keiner Auflage' : anzahl === 1 ? 'auf 1 Auflage' : `auf ${anzahl} Auflagen`}</span>
-              {istLeer(v) ? (
+              {entwurf(v) ? (
                 <button type="button" className="textknopf leise rechts" onClick={() => onAendern(verlage.filter((x) => x.id !== v.id))}>
                   Verwerfen
                 </button>

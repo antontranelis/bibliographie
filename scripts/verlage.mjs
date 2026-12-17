@@ -179,6 +179,27 @@ async function karte(page, { autor, titel, jahr, verlag, ort }) {
   await page.close()
 }
 
+// 9. Ein verknüpfter Verlag bleibt, auch wenn Namen und Kürzel geleert werden: kein Verwerfen, kein Aufräumen (Review #39)
+{
+  const page = await seite()
+  await karte(page, { autor: 'Steiner', titel: 'Verknüpft', jahr: '1900', verlag: 'Verlag A' })
+  await page.keyboard.press('Control+Enter')
+  await page.waitForTimeout(300)
+  const id = (await daten(page)).verlage[0]?.id
+  await page.keyboard.press('F6')
+  const v = page.locator('section.verlag').first()
+  await v.getByLabel('Kürzel').fill('')
+  for (const feld of await v.locator('tbody').first().locator('input').all()) await feld.fill('')
+  pruefe('Verknüpfter Verlag: kein Verwerfen', (await v.getByRole('button', { name: 'Verwerfen' }).count()) === 0)
+  await page.keyboard.press('Escape')
+  await page.keyboard.press('F3')
+  await page.keyboard.press('F6')
+  const d = await daten(page)
+  const auflage = d.werke[0]?.ausgaben[0].auflagen[0]
+  pruefe('Verknüpfter Verlag bleibt nach Esc und Reiterwechsel', !!id && d.verlage.some((x) => x.id === id) && auflage?.verlagId === id, `${d.verlage.length} Verlage`)
+  await page.close()
+}
+
 await browser.close()
 for (const e of ergebnisse) console.log(`${e.ok ? 'ok  ' : 'FEHL'} ${e.name}${e.info ? ` (${e.info})` : ''}`)
 if (fehler.length) console.log('Seitenfehler:', fehler)
