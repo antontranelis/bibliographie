@@ -69,6 +69,14 @@ describe('Listenformat', () => {
     expect(druckzeile(leer)).toBe('Hans Erhard Lauer: Privat')
     const zwei = werk({ art: 'selbstverlag', personen: [lauer], titel: 'Privat', auflagen: [auflage({}), auflage({})] })
     expect(druckzeile(zwei, { ...STANDARD_STIL, muster: 'verlag', auflagen: 'alle' })).toBe('Hans Erhard Lauer: Privat. Selbstverlag')
+    // Leere Auflage vor einer ausgefüllten und leere Neuausgabe dahinter ändern nichts, in jedem Modus (Review #42, #43)
+    for (const modus of ['erste', 'auswahl', 'alle'] as const) {
+      const vorn = werk({ art: 'selbstverlag', personen: [lauer], titel: 'Privat', auflagen: [auflage({}), auflage({ ort: 'Basel', jahr: '1960' })] })
+      expect(druckzeile(vorn, { ...STANDARD_STIL, muster: 'verlag', auflagen: modus }), modus).toBe('Hans Erhard Lauer: Privat. Selbstverlag, Basel 1960')
+      const hinten = werk({ art: 'selbstverlag', personen: [lauer], titel: 'Privat', ausgaben: [ausgabe({ auflagen: [auflage({ ort: 'Basel', jahr: '1960' })] }), ausgabe({ art: 'neuausgabe', auflagen: [auflage({})] })] })
+      expect(druckzeile(hinten, { ...STANDARD_STIL, muster: 'verlag', auflagen: modus }), modus).toBe('Hans Erhard Lauer: Privat. Selbstverlag, Basel 1960')
+      expect(druckzeile(leer, { ...STANDARD_STIL, muster: 'verlag', auflagen: modus }), modus).toBe('Hans Erhard Lauer: Privat. Selbstverlag')
+    }
   })
   it('unter anderem Namen: der übliche Name vorn, die abweichende Form in Klammern hinter dem Titel (Jens, Dezember)', () => {
     const lauer = person('Hans Erhard', 'Lauer')
