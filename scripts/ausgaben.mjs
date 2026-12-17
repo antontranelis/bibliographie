@@ -113,6 +113,24 @@ pruefe('Ersterscheinung von Hand gespeichert', (await daten()).werke[0].erstersc
   if (aus) await page.locator('.karte').first().screenshot({ path: `${aus}/hochschulschrift.png` })
 }
 
+// Vortrag mit Datum in Klammern, abweichender Name je Ausgabe (Jens, Dezember)
+{
+  await leere(page)
+  await page.getByLabel('Weitere Arten des Textes').selectOption({ label: 'Vortrag' })
+  await page.getByLabel('Nachname, Person 1').fill('Lauer')
+  await page.getByLabel('Vorname, Person 1').fill('Hans Erhard')
+  await page.getByRole('combobox', { name: 'Titel' }).fill('Über Troxler')
+  await page.keyboard.press('Escape')
+  await page.getByLabel('Datum des Vortrags').fill('12.3.1923')
+  await page.getByLabel('Jahr', { exact: true }).first().fill('1950')
+  await page.getByLabel('Ort', { exact: true }).first().fill('Basel')
+  pruefe('Vortrag mit Datum in Klammern', (await vorschau()) === 'Hans Erhard Lauer: Über Troxler (Vortrag vom 12.3.1923), Basel 1950', await vorschau())
+  await page.getByRole('button', { name: '+ unter anderem Namen erschienen' }).click()
+  await page.getByLabel('Hier unter dem Namen').fill('H. E. Lauer')
+  pruefe('Abweichender Name in Klammern', (await vorschau()) === 'Hans Erhard Lauer: Über Troxler (Vortrag vom 12.3.1923) (unter dem Namen H. E. Lauer), Basel 1950', await vorschau())
+  if (aus) await page.locator('.karte').first().screenshot({ path: `${aus}/vortrag-name.png` })
+}
+
 await browser.close()
 for (const e of ergebnisse) console.log(`${e.ok ? 'ok  ' : 'FEHL'} ${e.name}${e.info ? ` (${e.info})` : ''}`)
 if (fehler.length) console.log('Seitenfehler:', fehler)

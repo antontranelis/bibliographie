@@ -3,7 +3,7 @@ import { ALLE } from './listen'
 import { leereAusgabe, leeresProjekt, neueId, schlagwortDazu, type Schlagwort, type Auflage, type Ausgabe, type Datenstamm, type ListenRegel, type Literaturliste, type Verlag, type Werk } from './model'
 
 export const FORMAT = 'bibliographie-datenstamm'
-export const VERSION = 9
+export const VERSION = 10
 
 export interface Exportdatei extends Datenstamm {
   format: typeof FORMAT
@@ -37,7 +37,7 @@ export function importiere(text: string): Datenstamm {
  * seit Version 6 die Themenordnung. Bis Version 6 konnten Listen eigene Kapitel haben; sie entfallen,
  * die Einträge bleiben in der Liste. Bis Version 7 waren Schlagwörter primär oder sekundär; jetzt sind sie gleichwertig
  * und stehen alphabetisch, „nur primär“ in Listenregeln entfällt. Seit Version 9 gibt es das Papierkartei-Häkchen
- * und die Projektnotiz.
+ * und die Projektnotiz, seit Version 10 das Datum für Vortrag und Brief und den abweichenden Namen je Ausgabe.
  */
 const ohneNurPrimaer = (r: ListenRegel & { nurPrimaer?: boolean }): ListenRegel => {
   const { nurPrimaer: _nurPrimaer, ...rest } = r
@@ -70,6 +70,7 @@ export function migriere(d: Datenstamm): Datenstamm {
       anmerkung: rest.anmerkung ?? '',
       vorlage: rest.vorlage ?? '',
       ausPapierkartei: rest.ausPapierkartei ?? false,
+      datum: rest.datum ?? '',
       themen: rest.themen ?? [],
       schlagwoerter: (rest.schlagwoerter ?? []).reduce<Schlagwort[]>((s, x) => schlagwortDazu(s, x.begriff), []),
       ersterscheinung: rest.ersterscheinung ?? '',
