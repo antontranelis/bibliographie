@@ -14,6 +14,7 @@ page.on('pageerror', (e) => fehler.push(e.message))
 page.on('dialog', (d) => d.accept())
 await page.route('https://lobid.org/**', (r) => r.abort())
 await page.route('https://services.dnb.de/**', (r) => r.abort())
+await page.route('https://swisscovery.slsp.ch/**', (r) => r.abort())
 await page.goto(url)
 await leere(page)
 // Die App speichert 400 ms verzögert

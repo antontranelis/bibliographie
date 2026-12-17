@@ -26,15 +26,21 @@ function dekodiere(s: string): string {
     .replace(/&amp;/g, '&')
 }
 
-/** Liest MARC21-XML. Bewusst ohne DOM, damit es im Browser und in Node gleich läuft. */
+/**
+ * Liest MARC21-XML. Bewusst ohne DOM, damit es im Browser und in Node gleich läuft. Unabhängig von der Reihenfolge der
+ * Attribute und davon, ob ein Datensatz als „Bibliographic“ ausgewiesen ist (DNB ja, swisscovery nein).
+ */
 export function leseMarc(xml: string): MarcDatensatz[] {
   const saetze: MarcDatensatz[] = []
-  for (const [, inhalt] of xml.matchAll(/<record\b[^>]*type="Bibliographic"[^>]*>([\s\S]*?)<\/record>/g)) {
+  for (const [, inhalt] of xml.matchAll(/<record\b[^>]*MARC21\/slim[^>]*>([\s\S]*?)<\/record>/g)) {
     const leader = dekodiere(inhalt.match(/<leader>([^<]*)<\/leader>/)?.[1] ?? '')
     const kontrolle: Record<string, string> = {}
     for (const [, tag, wert] of inhalt.matchAll(/<controlfield tag="(\d+)">([^<]*)<\/controlfield>/g)) kontrolle[tag] ??= dekodiere(wert)
     const felder: MarcFeld[] = []
-    for (const [, tag, ind2, rumpf] of inhalt.matchAll(/<datafield tag="(\d+)" ind1="[^"]*" ind2="([^"]*)">([\s\S]*?)<\/datafield>/g)) {
+    for (const [, attribute, rumpf] of inhalt.matchAll(/<datafield\b([^>]*)>([\s\S]*?)<\/datafield>/g)) {
+      const tag = attribute.match(/\btag="(\d+)"/)?.[1]
+      if (!tag) continue
+      const ind2 = attribute.match(/\bind2="([^"]*)"/)?.[1] ?? ' '
       const unter = [...rumpf.matchAll(/<subfield code="([^"]+)">([^<]*)<\/subfield>/g)].map(([, code, wert]) => ({ code, wert: dekodiere(wert) }))
       felder.push({ tag, ind2, unter })
     }
@@ -61,8 +67,12 @@ function ort(text: string): string {
   return ohneSatzzeichenAmEnde(o.trim())
 }
 
-/** Ein Treffer pro gedrucktem Buch. E-Books, Hörbücher und andere Medien fallen weg. */
-export function trefferAusMarc(d: MarcDatensatz): Treffer | null {
+/**
+ * Ein Treffer pro gedrucktem Buch. E-Books, Hörbücher und andere Medien fallen weg. Autor ist, wer die Rolle aut oder cre
+ * hat, oder die Hauptperson (100) ohne Rollenangabe, wie in Schweizer Katalogen üblich; Personen in 700 ohne Rolle sind
+ * oft der Gegenstand des Buchs und zählen nicht.
+ */
+export function trefferAusMarc(d: MarcDatensatz, katalog: 'dnb' | 'slsp' = 'dnb'): Treffer | null {
   if (d.leader[6] !== 'a') return null
   if (felder(d, '337').some((f) => unter(f, 'b').includes('c'))) return null
   if (felder(d, '300').some((f) => /online-ressource/i.test(erstes(f, 'a')))) return null
@@ -73,7 +83,11 @@ export function trefferAusMarc(d: MarcDatensatz): Treffer | null {
 
   const beteiligte = [...felder(d, '100'), ...felder(d, '700')].filter((f) => !unter(f, 't').length)
   const mitRolle = (rolle: string) => beteiligte.filter((f) => unter(f, '4').includes(rolle)).map((f) => erstes(f, 'a'))
-  const autoren = mitRolle('aut')
+  const istAutor = (f: MarcFeld) => {
+    const rollen = unter(f, '4')
+    return rollen.includes('aut') || rollen.includes('cre') || (f.tag === '100' && rollen.length === 0)
+  }
+  const autoren = beteiligte.filter(istAutor).map((f) => erstes(f, 'a'))
   const personen: Person[] =
     autoren.length > 0 ? autoren.map((a) => personAusLabel(a, 'autor')) : mitRolle('edt').map((a) => personAusLabel(a, 'hrsg'))
 
@@ -97,7 +111,7 @@ export function trefferAusMarc(d: MarcDatensatz): Treffer | null {
       seitenRoemisch: roemisch,
       vermerk: nummer ? '' : edition,
       isbn: besteIsbn(felder(d, '020').flatMap((f) => unter(f, 'a'))),
-      quelle: { katalog: 'dnb', id: d.kontrolle['001'] ?? '' },
+      quelle: { katalog, id: d.kontrolle['001'] ?? '' },
     },
   }
 }
@@ -120,6 +134,8 @@ const HOECHSTENS = 300
 const ZWEITER_VERSUCH = 400
 
 const istAbbruch = (e: unknown) => e instanceof DOMException && e.name === 'AbortError'
+/** Abgebrochen wegen des Zeitlimits der Quelle (katalog.ts), nicht weil die Suche nicht mehr gebraucht wird */
+const nurZeitlimit = (signal?: AbortSignal) => signal?.reason instanceof DOMException && signal.reason.name === 'TimeoutError'
 
 /**
  * Ausgaben aus der Deutschen Nationalbibliothek, bis zu drei Seiten zu je 100 Datensätzen.
@@ -151,7 +167,8 @@ export async function sucheDnb(autor: string, titel: string, signal?: AbortSigna
   const weitere = []
   for (let start = SEITE + 1; start <= Math.min(gesamt, HOECHSTENS); start += SEITE) weitere.push(seite(start))
   const ergebnisse = await Promise.allSettled(weitere)
-  if (signal?.aborted) throw new DOMException('abgebrochen', 'AbortError')
+  // Nach dem Zeitlimit zählt, was schon da ist; nur eine abgebrochene Suche liefert nichts
+  if (signal?.aborted && !nurZeitlimit(signal)) throw new DOMException('abgebrochen', 'AbortError')
   const texte = [erste, ...ergebnisse.flatMap((e) => (e.status === 'fulfilled' ? [e.value] : []))]
-  return texte.flatMap(leseMarc).map(trefferAusMarc).filter((t): t is Treffer => t !== null)
+  return texte.flatMap(leseMarc).map((d) => trefferAusMarc(d)).filter((t): t is Treffer => t !== null)
 }

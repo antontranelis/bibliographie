@@ -12,6 +12,7 @@ async function frischeSeite() {
   // Katalog abklemmen: die Fälle hängen nicht vom Netz ab
   await page.route('https://lobid.org/**', (r) => r.abort())
   await page.route('https://services.dnb.de/**', (r) => r.abort())
+  await page.route('https://swisscovery.slsp.ch/**', (r) => r.abort())
   await page.goto(url)
   await leere(page)
   return page

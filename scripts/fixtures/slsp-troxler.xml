@@ -1,0 +1,768 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?><searchRetrieveResponse xmlns="http://www.loc.gov/zing/srw/">
+  <version>1.2</version>
+  <numberOfRecords>4</numberOfRecords>
+  <records>
+    <record>
+      <recordSchema>marcxml</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <record xmlns="http://www.loc.gov/MARC21/slim">
+          <leader>00894nam a2200265 c 4500</leader>
+          <controlfield tag="001">991032556759705501</controlfield>
+          <controlfield tag="005">20260323091812.0</controlfield>
+          <controlfield tag="008">090701r19802009sz ||||| |||| 00| ||ger d</controlfield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(swissbib)108186156-41slsp_network</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">108186156</subfield>
+            <subfield code="9">ExL</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(RERO)R005120408-41slsp</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="040">
+            <subfield code="a">RERO neubfd</subfield>
+            <subfield code="d">CH-ZuSLS</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="044">
+            <subfield code="a">sz</subfield>
+            <subfield code="c">ch-zh</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="072">
+            <subfield code="a">dr</subfield>
+            <subfield code="2">rero</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="084">
+            <subfield code="a">A 6 h</subfield>
+            <subfield code="2">cjurrom</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="100">
+            <subfield code="a">Lauer, Hans Erhard</subfield>
+            <subfield code="d">1899-1979</subfield>
+            <subfield code="0">(IDREF)028522176</subfield>
+            <subfield code="4">cre</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="0" tag="245">
+            <subfield code="a">Ignaz Paul Vital Troxler</subfield>
+            <subfield code="c">Hans Erhard Lauer und Max Widmer</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="1" tag="264">
+            <subfield code="a">Zürich</subfield>
+            <subfield code="b">P. Hunziker</subfield>
+            <subfield code="c">2009</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="300">
+            <subfield code="a">203 p.</subfield>
+            <subfield code="b">ill.</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="336">
+            <subfield code="b">txt</subfield>
+            <subfield code="2">rdacontent</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="337">
+            <subfield code="b">n</subfield>
+            <subfield code="2">rdamedia</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="338">
+            <subfield code="b">nc</subfield>
+            <subfield code="2">rdacarrier</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="534">
+            <subfield code="p">Reprod. de l'éd. de:</subfield>
+            <subfield code="c">Oberwil b. Zug : R. Kugler, 1980</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="700">
+            <subfield code="a">Troxler, Ignaz Paul Vital</subfield>
+            <subfield code="d">1780-1866</subfield>
+            <subfield code="0">(IDREF)028764145</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="700">
+            <subfield code="a">Widmer, Max</subfield>
+            <subfield code="d">1912-1998</subfield>
+            <subfield code="0">(IDREF)029172500</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_UNE</subfield>
+            <subfield code="6">991007412609705517</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+        </record>
+      </recordData>
+      <recordIdentifier>991032556759705501</recordIdentifier>
+      <recordPosition>1</recordPosition>
+    </record>
+    <record>
+      <recordSchema>marcxml</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <record xmlns="http://www.loc.gov/MARC21/slim">
+          <leader>01028nam a2200265 c 4500</leader>
+          <controlfield tag="001">991119567099705501</controlfield>
+          <controlfield tag="005">20260629105616.0</controlfield>
+          <controlfield tag="008">090623r20091980sz            00| | ger^^</controlfield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(swissbib)168730227-41slsp_network</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">168730227</subfield>
+            <subfield code="9">ExL</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(NEBIS)005819379EBI01</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="040">
+            <subfield code="a">SzZuIDS NEBIS UNI-RWI</subfield>
+            <subfield code="d">CH-ZuSLS</subfield>
+          </datafield>
+          <datafield ind1="7" ind2="4" tag="082">
+            <subfield code="a">340</subfield>
+            <subfield code="2">23sdnb</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="100">
+            <subfield code="a">Lauer, Hans Erhard</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="0" tag="245">
+            <subfield code="a">Ignaz Paul Vital Troxler</subfield>
+            <subfield code="c">Hans Erhard Lauer und Max Widmer</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="250">
+            <subfield code="a">Privatdr., Nachdr.</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="1" tag="264">
+            <subfield code="a">Zürich</subfield>
+            <subfield code="b">Troxler</subfield>
+            <subfield code="c">2009</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="300">
+            <subfield code="a">203 S.</subfield>
+            <subfield code="b">Ill.</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="534">
+            <subfield code="p">Privatdruck in beschränkter Aufl.</subfield>
+            <subfield code="c">Zug : Kugler, 1980</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="7" tag="600">
+            <subfield code="a">Troxler, Ignaz P</subfield>
+            <subfield code="2">idszbz</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="700">
+            <subfield code="a">Widmer, Max</subfield>
+            <subfield code="d">1912-1998</subfield>
+            <subfield code="0">(DE-588)1084610485</subfield>
+          </datafield>
+          <datafield ind1="4" ind2=" " tag="856">
+            <subfield code="3">Titelblatt und Inhaltsverzeichnis</subfield>
+            <subfield code="u">https://toc.library.ethz.ch/objects/pdf/z16_005819379_01.pdf</subfield>
+            <subfield code="q">pdf</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_UZB</subfield>
+            <subfield code="6">990058193790205508</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="900">
+            <subfield code="a">IDSZ1ZH</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="900">
+            <subfield code="a">IDSZ2rwimon200907e</subfield>
+            <subfield code="c">IDSZ2rosi 090708</subfield>
+            <subfield code="d">IDSZ2rwiswk200910b</subfield>
+            <subfield code="e">IDSZ2berna</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="949">
+            <subfield code="a">https://toc.library.ethz.ch/objects/pdf/z16_005819379_01.pdf</subfield>
+          </datafield>
+        </record>
+      </recordData>
+      <recordIdentifier>991119567099705501</recordIdentifier>
+      <recordPosition>2</recordPosition>
+    </record>
+    <record>
+      <recordSchema>marcxml</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <record xmlns="http://www.loc.gov/MARC21/slim">
+          <leader>02230nam a2200613 c 4500</leader>
+          <controlfield tag="001">991090397329705501</controlfield>
+          <controlfield tag="005">20251106142103.0</controlfield>
+          <controlfield tag="008">201011s1980    sz            00| | ger d</controlfield>
+          <datafield ind1=" " ind2=" " tag="020">
+            <subfield code="a">3857680253</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(swissbib)216845432-41slsp_network</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">216845432</subfield>
+            <subfield code="9">ExL</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(IDSBB)000403629DSV01</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(NEBIS)002499774EBI01</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(IDSLU)000304882ILU01</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(ABN)000021289ABN01</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(ALEX)bv00299878</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="040">
+            <subfield code="a">SzZuIDS BS/BE A100</subfield>
+            <subfield code="b">ger</subfield>
+            <subfield code="e">kids</subfield>
+            <subfield code="d">CH-ZuSLS</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="072">
+            <subfield code="a">ph</subfield>
+            <subfield code="2">SzZuIDS BS/BE</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="072">
+            <subfield code="a">ps</subfield>
+            <subfield code="2">SzZuIDS BS/BE</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="072">
+            <subfield code="a">660</subfield>
+            <subfield code="2">IDS LU</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="0" tag="082">
+            <subfield code="a">199/.494</subfield>
+            <subfield code="a">B</subfield>
+            <subfield code="2">19</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="4" tag="082">
+            <subfield code="a">150</subfield>
+            <subfield code="2">15</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="084">
+            <subfield code="a">CG 1260</subfield>
+            <subfield code="2">rvk</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="100">
+            <subfield code="a">Lauer, Hans Erhard</subfield>
+            <subfield code="d">1899-1979</subfield>
+            <subfield code="0">(DE-588)118570137</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="0" tag="245">
+            <subfield code="a">Ignaz Paul Vital Troxler</subfield>
+            <subfield code="c">Hans Erhard Lauer, Max Widmer</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="1" tag="264">
+            <subfield code="a">Oberwil b. Zug</subfield>
+            <subfield code="b">Verlag Rolf Kugler</subfield>
+            <subfield code="c">1980</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="300">
+            <subfield code="a">197 S.</subfield>
+            <subfield code="b">Ill.</subfield>
+            <subfield code="c">21 cm</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="336">
+            <subfield code="b">txt</subfield>
+            <subfield code="2">rdacontent</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="337">
+            <subfield code="b">n</subfield>
+            <subfield code="2">rdamedia</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="338">
+            <subfield code="b">nc</subfield>
+            <subfield code="2">rdacarrier</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="500">
+            <subfield code="a">Festschrift zum 200. Geburtstag Troxlers am 17. August 1980</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="500">
+            <subfield code="a">Literaturverzeichnis, S. 194-197</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="0" tag="600">
+            <subfield code="a">Troxler, Ignaz Paul Vitalis</subfield>
+            <subfield code="d">1780-1866</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="7" tag="600">
+            <subfield code="a">Troxler, Ignaz Paul Vital</subfield>
+            <subfield code="d">1780-1866</subfield>
+            <subfield code="0">(DE-588)118624148</subfield>
+            <subfield code="2">gnd</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="0" tag="650">
+            <subfield code="a">Philosophers</subfield>
+            <subfield code="z">Switzerland</subfield>
+            <subfield code="v">Biography</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="655">
+            <subfield code="a">Biografie</subfield>
+            <subfield code="y">1780-1866</subfield>
+            <subfield code="2">gnd-content</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="655">
+            <subfield code="a">Bibliografie</subfield>
+            <subfield code="2">gnd-content</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Troxler, Ignaz Paul Vital</subfield>
+            <subfield code="2">ubs-AF</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Schweiz. 19. Jh.</subfield>
+            <subfield code="2">ubs-AF</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Troxler, Ignaz Paul Vital</subfield>
+            <subfield code="2">zbs-FS</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Biographie</subfield>
+            <subfield code="2">fhnw-E8</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Troxler, Ignaz Paul Vital</subfield>
+            <subfield code="d">1780-1866</subfield>
+            <subfield code="2">nebis-E9</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Ärzte als Politiker</subfield>
+            <subfield code="2">uzb-UU</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Schweiz : Einzelbiographien</subfield>
+            <subfield code="2">uzb-UL</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Troxler, Paul Vitals Ignaz</subfield>
+            <subfield code="2">uzb-UL</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Pädagogik</subfield>
+            <subfield code="2">uzb-VY</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Geschichte</subfield>
+            <subfield code="2">uzb-VY</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Biographie</subfield>
+            <subfield code="2">uzb-VY</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Philosophie</subfield>
+            <subfield code="2">uzb-VY</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="2" tag="700">
+            <subfield code="a">Widmer, Max</subfield>
+            <subfield code="d">1912-1988</subfield>
+            <subfield code="t">Ignaz Paul Vital Troxler</subfield>
+            <subfield code="i">2016 erweitert als</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="700">
+            <subfield code="6">880-03</subfield>
+            <subfield code="a">Widmer, Max</subfield>
+            <subfield code="d">1912-1998</subfield>
+            <subfield code="0">(DE-588)1084610485</subfield>
+            <subfield code="e">Verfasser</subfield>
+            <subfield code="4">aut</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="880">
+            <subfield code="6">700-03</subfield>
+            <subfield code="a">Widmer, Max</subfield>
+            <subfield code="d">1910-1991</subfield>
+            <subfield code="0">(DE-588)1089408617</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_RZH</subfield>
+            <subfield code="6">990024997740205526</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_UZB</subfield>
+            <subfield code="6">990024997740205508</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_ABN</subfield>
+            <subfield code="6">990000212890108281</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_UBE</subfield>
+            <subfield code="6">99116866203105511</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_RZS</subfield>
+            <subfield code="6">993048820105505</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_ZBS</subfield>
+            <subfield code="6">994036290105528</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41BIG_INST</subfield>
+            <subfield code="6">991785234101791</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_UBS</subfield>
+            <subfield code="6">994036290105504</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="900">
+            <subfield code="a">IDSERMedeaSOZARCH</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="900">
+            <subfield code="a">IDSZRMedeaZBZ</subfield>
+            <subfield code="b">IDSZRSWK</subfield>
+          </datafield>
+        </record>
+      </recordData>
+      <recordIdentifier>991090397329705501</recordIdentifier>
+      <recordPosition>3</recordPosition>
+    </record>
+    <record>
+      <recordSchema>marcxml</recordSchema>
+      <recordPacking>xml</recordPacking>
+      <recordData>
+        <record xmlns="http://www.loc.gov/MARC21/slim">
+          <leader>03268nam a2200865 c 4500</leader>
+          <controlfield tag="001">991082723789705501</controlfield>
+          <controlfield tag="005">20251106142107.0</controlfield>
+          <controlfield tag="007">tu</controlfield>
+          <controlfield tag="008">201011s2016    sz ||||| |||| 00| ||ger|^</controlfield>
+          <datafield ind1=" " ind2=" " tag="015">
+            <subfield code="a">16,A11</subfield>
+            <subfield code="z">15,N49</subfield>
+            <subfield code="2">dnb</subfield>
+          </datafield>
+          <datafield ind1="7" ind2=" " tag="016">
+            <subfield code="a">1079153179</subfield>
+            <subfield code="2">DE-101</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="020">
+            <subfield code="a">3856362495</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="020">
+            <subfield code="a">9783856362492</subfield>
+            <subfield code="q">Festeinband</subfield>
+            <subfield code="c">ca. sfr 23.80 (freier Pr.), ca. EUR 19.80 (DE)</subfield>
+          </datafield>
+          <datafield ind1="3" ind2=" " tag="024">
+            <subfield code="a">9783856362492</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(swissbib)216831393-41slsp_network</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">216831393</subfield>
+            <subfield code="9">ExL</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(NEBIS)010619519EBI01</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(IDSBB)006479770DSV01</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(IDSLU)001239573ILU01</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(RERO)R008385334-41slsp</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(DE-599)DNB1079153179</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(OCoLC)932019973</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="035">
+            <subfield code="a">(ABN)000793875ABN01</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="040">
+            <subfield code="a">1145</subfield>
+            <subfield code="b">ger</subfield>
+            <subfield code="e">rda</subfield>
+            <subfield code="d">CH-ZuSLS</subfield>
+          </datafield>
+          <datafield ind1="0" ind2=" " tag="041">
+            <subfield code="a">ger</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="044">
+            <subfield code="c">XA-CH</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="072">
+            <subfield code="a">ph</subfield>
+            <subfield code="2">SzZuIDS BS/BE</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="072">
+            <subfield code="a">pa</subfield>
+            <subfield code="2">SzZuIDS BS/BE</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="072">
+            <subfield code="a">sg</subfield>
+            <subfield code="2">SzZuIDS BS/BE</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="072">
+            <subfield code="a">660</subfield>
+            <subfield code="2">IDS LU</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="072">
+            <subfield code="a">ph</subfield>
+            <subfield code="2">rero</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="4" tag="082">
+            <subfield code="a">199.494</subfield>
+            <subfield code="2">22/ger</subfield>
+            <subfield code="q">DE-101</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="4" tag="082">
+            <subfield code="8">1\p</subfield>
+            <subfield code="a">220</subfield>
+            <subfield code="q">DE-101</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="4" tag="082">
+            <subfield code="a">100</subfield>
+            <subfield code="2">15</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="4" tag="082">
+            <subfield code="a">610</subfield>
+            <subfield code="2">15</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="4" tag="082">
+            <subfield code="a">370</subfield>
+            <subfield code="2">15</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="4" tag="082">
+            <subfield code="a">949.4</subfield>
+            <subfield code="2">15</subfield>
+          </datafield>
+          <datafield ind1="7" ind2=" " tag="083">
+            <subfield code="a">100</subfield>
+            <subfield code="a">610</subfield>
+            <subfield code="a">940</subfield>
+            <subfield code="q">DE-101</subfield>
+            <subfield code="2">23sdnb</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="084">
+            <subfield code="a">100</subfield>
+            <subfield code="2">sdnb</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="084">
+            <subfield code="a">220</subfield>
+            <subfield code="2">sdnb</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="084">
+            <subfield code="a">100</subfield>
+            <subfield code="a">610</subfield>
+            <subfield code="a">940</subfield>
+            <subfield code="2">sdnb</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="084">
+            <subfield code="a">CG 1260</subfield>
+            <subfield code="2">rvk</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="085">
+            <subfield code="b">199</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="085">
+            <subfield code="z">2</subfield>
+            <subfield code="s">494</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="100">
+            <subfield code="a">Widmer, Max</subfield>
+            <subfield code="d">1912-1998</subfield>
+            <subfield code="0">(DE-588)1084610485</subfield>
+            <subfield code="4">aut</subfield>
+            <subfield code="6">880-01</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="880">
+            <subfield code="6">100-01</subfield>
+            <subfield code="a">Widmer, Max</subfield>
+            <subfield code="d">1912-1998</subfield>
+            <subfield code="0">(IDREF)029172500</subfield>
+            <subfield code="4">cre</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="0" tag="245">
+            <subfield code="a">Ignaz Paul Vital Troxler</subfield>
+            <subfield code="b">Schweizer Arzt, Philosoph, Pädagoge und Politiker</subfield>
+            <subfield code="c">Max Widmer, Franz Lohri ; mit einem Geleitwort von alt Bundesrat Kaspar Villiger</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="250">
+            <subfield code="a">1. Auflage</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="1" tag="264">
+            <subfield code="a">Basel</subfield>
+            <subfield code="b">Futurum</subfield>
+            <subfield code="c">2016</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="300">
+            <subfield code="a">350 Seiten</subfield>
+            <subfield code="b">Illustrationen</subfield>
+            <subfield code="c">22 cm</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="336">
+            <subfield code="b">txt</subfield>
+            <subfield code="2">rdacontent</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="337">
+            <subfield code="b">n</subfield>
+            <subfield code="2">rdamedia</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="338">
+            <subfield code="b">nc</subfield>
+            <subfield code="2">rdacarrier</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="500">
+            <subfield code="a">Der Band enthält die Troxler-Biografie von Hans Erhard Lauer und Max Widmer in einer um die Quellennachweise ergänzten Neuauflage und eine Studie von Franz Lohri</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="7" tag="600">
+            <subfield code="a">Troxler, Ignaz Paul Vital</subfield>
+            <subfield code="d">1780-1866</subfield>
+            <subfield code="0">(DE-588)118624148</subfield>
+            <subfield code="2">gnd</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="7" tag="600">
+            <subfield code="a">Troxler, Ignaz Paul Vital</subfield>
+            <subfield code="d">1780-1866</subfield>
+            <subfield code="0">(IDREF)028764145</subfield>
+            <subfield code="2">idref</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="650">
+            <subfield code="a">Pädagoge</subfield>
+            <subfield code="0">(DE-588)4044300-0</subfield>
+            <subfield code="2">gnd</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="650">
+            <subfield code="a">Politiker</subfield>
+            <subfield code="0">(DE-588)4046517-2</subfield>
+            <subfield code="2">gnd</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="650">
+            <subfield code="a">Arzt</subfield>
+            <subfield code="0">(DE-588)4003157-3</subfield>
+            <subfield code="2">gnd</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="651">
+            <subfield code="a">Schweiz</subfield>
+            <subfield code="0">(DE-588)4053881-3</subfield>
+            <subfield code="2">gnd</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="655">
+            <subfield code="a">Aufsatzsammlung</subfield>
+            <subfield code="2">gnd-content</subfield>
+          </datafield>
+          <datafield ind1=" " ind2="7" tag="655">
+            <subfield code="a">Biografie</subfield>
+            <subfield code="2">gnd-content</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="690">
+            <subfield code="a">Troxler, Ignaz Paul Vital</subfield>
+            <subfield code="2">ubs-AC</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="691">
+            <subfield code="e">3.1.3.2</subfield>
+            <subfield code="2">ubs-FA</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="691">
+            <subfield code="e">3.5.2</subfield>
+            <subfield code="2">ubs-FA</subfield>
+          </datafield>
+          <datafield ind1="1" ind2="2" tag="700">
+            <subfield code="a">Lauer, Hans Erhard</subfield>
+            <subfield code="t">Ignaz Paul Vital Troxler</subfield>
+            <subfield code="i">Erweiterte Ausgabe von</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="700">
+            <subfield code="a">Villiger, Kaspar</subfield>
+            <subfield code="d">1941-</subfield>
+            <subfield code="0">(DE-588)171038681</subfield>
+            <subfield code="4">aui</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="700">
+            <subfield code="a">Lohri, Franz</subfield>
+            <subfield code="d">1946-</subfield>
+            <subfield code="0">(DE-588)114762821</subfield>
+            <subfield code="4">aut</subfield>
+            <subfield code="6">880-03</subfield>
+          </datafield>
+          <datafield ind1="1" ind2=" " tag="880">
+            <subfield code="6">700-03</subfield>
+            <subfield code="a">Lohri, Franz</subfield>
+            <subfield code="d">1946-….</subfield>
+            <subfield code="0">(IDREF)243964056</subfield>
+          </datafield>
+          <datafield ind1="4" ind2=" " tag="856">
+            <subfield code="3">Titelblatt und Inhaltsverzeichnis</subfield>
+            <subfield code="u">https://toc.library.ethz.ch/objects/pdf03/z01_978-3-85636-249-2_01.pdf</subfield>
+            <subfield code="q">pdf</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_RZH</subfield>
+            <subfield code="6">990106195190205526</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_UZB</subfield>
+            <subfield code="6">990106195190205508</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_ABN</subfield>
+            <subfield code="6">990007938750108281</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_RZS</subfield>
+            <subfield code="6">9912395730105505</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_BCUFR</subfield>
+            <subfield code="6">991012033289705509</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_ZBS</subfield>
+            <subfield code="6">9964797700105528</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1="0" ind2="1" tag="852">
+            <subfield code="a">41SLSP_UBS</subfield>
+            <subfield code="6">9964797700105504</subfield>
+            <subfield code="9">P</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="900">
+            <subfield code="a">IDSZ2zbzmon201608f</subfield>
+            <subfield code="c">IDSZ2rein</subfield>
+            <subfield code="d">IDSZ2zbzswk201608g</subfield>
+            <subfield code="e">IDSZ2somm</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="900">
+            <subfield code="a">IDSE5E19ANH-2016</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="900">
+            <subfield code="a">Stoppsignal FRED</subfield>
+            <subfield code="x">06.12.2016</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="900">
+            <subfield code="a">IDSL2LU2016Rbiogr</subfield>
+          </datafield>
+          <datafield ind1=" " ind2=" " tag="949">
+            <subfield code="a">https://toc.library.ethz.ch/objects/pdf03/z01_978-3-85636-249-2_01.pdf</subfield>
+          </datafield>
+        </record>
+      </recordData>
+      <recordIdentifier>991082723789705501</recordIdentifier>
+      <recordPosition>4</recordPosition>
+    </record>
+  </records>
+  <extraResponseData xmlns:xb="http://www.exlibris.com/repository/search/xmlbeans/">
+    <xb:exact>true</xb:exact>
+    <xb:responseDate>2026-12-17T08:31:09+0100</xb:responseDate>
+  </extraResponseData>
+</searchRetrieveResponse>

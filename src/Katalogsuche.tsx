@@ -313,7 +313,7 @@ export function AusgabenWahl({
         <button type="button" className="knopf" onClick={onVerwerfen}>
           Keine übernehmen
         </button>
-        <span className="rechts leise">Quellen: Deutsche Nationalbibliothek, hbz-Verbundkatalog</span>
+        <span className="rechts leise">Quellen: Deutsche Nationalbibliothek, hbz-Verbundkatalog, swisscovery (Schweiz)</span>
       </div>
     </section>
   )

@@ -30,7 +30,7 @@ import { VerlagFeld } from './VerlagFeld'
 import { ZeileKnoepfe } from './ZeileKnoepfe'
 import { ThemenFeld } from './ThemenFeld'
 import { type Treffer, type WerkVorschlag } from './lobid'
-import { sucheImKatalog } from './katalog'
+import { steinerBibliothek, sucheImKatalog } from './katalog'
 import { AusgabenWahl, Vorschlagsliste, besterVorschlag, ohneNichtsortier, karteiTreffer, optionenAus, useKatalog, jahrspanne, type Option } from './Katalogsuche'
 import type { Fixierung } from './App'
 import { Haken, Nadel, Warnung, Winkel } from './Symbole'
@@ -70,6 +70,8 @@ export function Karteikarte(props: Props) {
   const setze = (teil: Partial<Werk>) => onAendern({ ...werk, ...teil })
   const istAufsatz = werk.art === 'aufsatz'
   const listeId = useId()
+  // Rudolf Steiner Bibliothek Stuttgart: viele Aufsätze, aber ohne Schnittstelle, deshalb als Suche im Browser
+  const stuttgart = steinerBibliothek(werk.personen[0]?.nachname ?? '', werk.titel)
 
   // Vorschläge unter Autor und Titel
   const [offen, setOffen] = useState(false)
@@ -304,6 +306,11 @@ export function Karteikarte(props: Props) {
               </label>
               <input id={`${listeId}-untertitel`} ref={untertitelFeld} className="eingabe serif" value={werk.untertitel} onChange={(e) => setze({ untertitel: e.target.value })} />
             </div>
+            {stuttgart && (
+              <a className="textknopf fremdsuche" href={stuttgart} target="_blank" rel="noopener noreferrer">
+                In der Rudolf Steiner Bibliothek Stuttgart suchen ↗
+              </a>
+            )}
           </div>
 
           {ausgaben && (
